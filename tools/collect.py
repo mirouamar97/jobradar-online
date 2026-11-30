@@ -18,6 +18,7 @@ import sys
 import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, unquote, urljoin, urlparse
 
@@ -48,21 +49,26 @@ def normalize(text: str) -> str:
 _LATIN = re.compile(r"[a-z0-9' \-]+")
 
 
+# Des centaines de mots dans rules.json : le cache interne de « re » (512 motifs) ne suffit pas.
+_word = lru_cache(maxsize=None)(normalize)
+_rx = lru_cache(maxsize=None)(re.compile)
+
+
 def has(tn: str, word: str) -> bool:
     """Mot (latin : debut de mot ; arabe : inclusion), comme Scorer.has de l'appli."""
-    w = normalize(word)
+    w = _word(word)
     if not w:
         return False
     if _LATIN.fullmatch(w):
-        return re.search(r"(?<![a-z0-9])" + re.escape(w), tn) is not None
+        return w in tn and _rx(r"(?<![a-z0-9])" + re.escape(w)).search(tn) is not None
     return w in tn
 
 
 def has_word(tn: str, word: str) -> bool:
     """Mot entier (+ pluriel/feminin simple) pour le latin : 'stand' ne trouve pas 'standard'."""
-    w = normalize(word)
+    w = _word(word)
     if _LATIN.fullmatch(w):
-        return re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?:s|e|es)?(?![a-z0-9])", tn) is not None
+        return w in tn and _rx(r"(?<![a-z0-9])" + re.escape(w) + r"(?:s|e|es)?(?![a-z0-9])").search(tn) is not None
     return w in tn
 
 
@@ -177,17 +183,17 @@ def default_rules() -> dict:
 
 def mentions(tn: str, word: str) -> bool:
     """Latin : mot entier (+ pluriel / feminin) ; sinon inclusion."""
-    return has_word(tn, word) if _LATIN.fullmatch(normalize(word)) else has(tn, word)
+    return has_word(tn, word) if _LATIN.fullmatch(_word(word)) else has(tn, word)
 
 
 def has_city(tn: str, word: str) -> bool:
     """Nom de lieu : mot entier ; en arabe avec au plus deux proclitiques (و ب ل ف ك) et sans lettre apres."""
-    w = normalize(word)
-    if not w:
+    w = _word(word)
+    if not w or w not in tn:
         return False
     if _LATIN.fullmatch(w):
         return has_word(tn, w)
-    return re.search("(?<![ء-ي])[وبلفك]{0,2}" + re.escape(w) + "(?![ء-ي])", tn) is not None
+    return _rx("(?<![ء-ي])[وبلفك]{0,2}" + re.escape(w) + "(?![ء-ي])").search(tn) is not None
 
 
 def prepare(text: str, rules: dict) -> str:
@@ -235,11 +241,11 @@ def required_years(text: str, rules: dict | None = None) -> int:
 
 
 def _occurrences(tn: str, word: str) -> list[int]:
-    w = normalize(word)
-    if not w:
+    w = _word(word)
+    if not w or w not in tn:
         return []
     prefix = "(?<![a-z0-9])" if _LATIN.fullmatch(w) else ""
-    return [m.start() for m in re.finditer(prefix + re.escape(w), tn)]
+    return [m.start() for m in _rx(prefix + re.escape(w)).finditer(tn)]
 
 
 def _negated(tn: str, at: int, negations: list[str]) -> bool:
