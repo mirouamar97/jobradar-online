@@ -32,7 +32,7 @@ def test_exhibition_ad_without_hiring_is_rejected():
 
 def test_job_seeker_and_girls_only_are_excluded():
     assert score("Bonjour, je cherche un emploi comme vendeur à Alger, merci")["score"] < 0
-    assert score("Recrute hôtesse pour salon, pour filles uniquement")["score"] < 0
+    assert score("Recrute vendeuse en magasin, pour filles uniquement")["score"] < 0
 
 
 def test_far_city_is_penalised():
@@ -55,14 +55,14 @@ def test_required_years():
     assert c.required_years("Recrute hôtesse, âge 18 à 30 ans, sans expérience") == 0
 
 
-def test_senior_event_offer_is_dropped_above_two_years():
+def test_senior_event_offer_is_shown_and_flagged_above_two_years():
     rec = c.build_record(item("Chef de projet événementiel recrute, Confirmé / Expérimenté (3 À 5 Ans), Alger"),
                          "Emploitic", RULES, NOW)
-    assert rec is None          # filtre dur partage avec l'appli : plus de 2 ans exiges
+    assert rec and rec["senior"] and rec["years_required"] == 3      # D2 : visible, classee un peu plus bas
 
 
 def test_scam_and_low_scores_are_dropped():
-    assert c.build_record(item("Recrutement commercial, gagner de l'argent depuis chez vous, contactez-moi en privé"),
+    assert c.build_record(item("Recrutement commercial à Alger, payez les frais d'inscription avant de commencer"),
                           "S", RULES, NOW) is None
     assert c.build_record(item("Vente appartement F3 à Bab Ezzouar, appelez 0550123456"), "S", RULES, NOW) is None
 

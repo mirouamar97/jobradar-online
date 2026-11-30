@@ -23,7 +23,7 @@ def kept(text, date=""):
     return c.is_kept(score(text, date), RULES)
 
 
-# ----------------------------------------------------------------------------- experience exigee > 2 ans : filtre dur
+# ----------------------------------------------------------------------------- experience exigee
 
 
 @pytest.mark.parametrize("text,years", [
@@ -57,10 +57,10 @@ def test_company_age_is_not_required_experience(text):
     assert c.required_years(text) == 0
 
 
-def test_more_than_two_years_is_rejected():
+def test_more_than_two_years_is_shown():
     r = score("Chef de projet événementiel, recrute, Confirmé / Expérimenté (3 À 5 Ans), Alger")
-    assert not c.is_kept(r, RULES) and r["reasons"][0].startswith("experience") and r["event"] and r["years"] == 3
-    assert not kept("مطلوب موظفة استقبال بمعرض الجزائر الدولي، خبرة لا تقل عن 3 سنوات")
+    assert c.is_kept(r, RULES) and r["event"] and r["years"] == 3
+    assert kept("مطلوب موظفة استقبال بمعرض الجزائر الدولي، خبرة لا تقل عن 3 سنوات")
     assert kept("Chef de projet événementiel, recrute, Débutant / Junior (1 À 2 Ans), Alger")
     assert kept("Agence forte de 10 ans d'expérience recrute des hôtesses pour un salon à Alger")
 
@@ -97,7 +97,6 @@ def test_near_or_remote_is_not_far(text):
 
 @pytest.mark.parametrize("text", [
     "Recrute hôtesses salon, envoyez la copie de votre carte d'identité",
-    "Recrute vendeurs à Alger, gain facile depuis le téléphone",
     "مطلوب موظفين بالعاصمة، ادفع مبلغ التسجيل",
     "Recrute animateurs à Alger, frais de formation à payer",
 ])

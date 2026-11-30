@@ -59,7 +59,7 @@ def test_reject_reason_below_min_score_mentions_threshold():
 
 def test_hard_filters_have_their_own_reject_reason():
     assert c.reject_reason(item("Recrute animateurs pour salon à Oran, envoyez votre CV"), RULES, NOW) == "loin"
-    assert c.reject_reason(item("Recrute animateurs à Alger, 5 ans d'expérience minimum"), RULES, NOW) == "experience"
+    assert c.reject_reason(item("Recrute animateurs à Alger, 5 ans d'expérience minimum"), RULES, NOW) == ""
 
 
 def test_build_record_drops_rejected_and_keeps_good():

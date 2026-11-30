@@ -33,9 +33,9 @@
  ],
  "roles": {
   "animateur": 3,
-  "animatrice": 2,
+  "animatrice": 3,
   "hôte": 3,
-  "hôtesse": 2,
+  "hôtesse": 3,
   "stand": 3,
   "salon": 2,
   "safex": 3,
@@ -243,9 +243,6 @@
   "ولاية المنيعة"
  ],
  "exclude": [
-  "pour filles uniquement",
-  "filles seulement",
-  "للبنات فقط",
   "je cherche un emploi",
   "نبحث عن عمل",
   "hse",
@@ -260,33 +257,11 @@
   "نحوس على خدمة"
  ],
  "scam_flags": [
-  "contactez-moi en privé",
-  "راسلني في الخاص",
-  "inbox",
   "frais d'inscription",
   "رسوم التسجيل",
-  "gagner de l'argent",
-  "ربح المال",
-  "marketing de réseau",
-  "investissement",
-  "sans expérience gagnez",
-  "multinationale",
-  "femme au foyer",
-  "retraité",
   "frais de dossier",
   "inscription payante",
-  "revenu passif",
-  "راسلني خاص",
-  "frais de formation",
   "formation payante",
-  "gain facile",
-  "argent facile",
-  "forex",
-  "crypto",
-  "travail à domicile",
-  "عمل من المنزل",
-  "العمل من المنزل",
-  "تسويق شبكي",
   "رسوم الملف",
   "دفع رسوم",
   "ادفع مبلغ",
@@ -296,7 +271,9 @@
   "envoyez votre ccp",
   "صورة بطاقة التعريف",
   "نسخة من بطاقة التعريف",
-  "ارسل بطاقة التعريف"
+  "ارسل بطاقة التعريف",
+  "frais de formation à payer",
+  "payer les frais de formation"
  ],
  "salon_keywords": {
   "wide": [
@@ -1026,6 +1003,72 @@
   "taste_max": 8,
   "now_min_score": 65,
   "now_max_age_days": 3,
-  "default_min_fit": 4
- }
+  "default_min_fit": 4,
+  "senior": -6
+ },
+ "warn_flags": [
+  "contactez-moi en privé",
+  "راسلني في الخاص",
+  "inbox",
+  "gagner de l'argent",
+  "ربح المال",
+  "marketing de réseau",
+  "investissement",
+  "sans expérience gagnez",
+  "multinationale",
+  "femme au foyer",
+  "retraité",
+  "revenu passif",
+  "راسلني خاص",
+  "frais de formation",
+  "gain facile",
+  "argent facile",
+  "forex",
+  "crypto",
+  "travail à domicile",
+  "عمل من المنزل",
+  "العمل من المنزل",
+  "تسويق شبكي"
+ ],
+ "women_only": [
+  "pour filles uniquement",
+  "filles seulement",
+  "للبنات فقط"
+ ],
+ "hostess": {
+  "other_meanings": [
+   "(?<![a-z])hotesses? (?:de |en )?caisses?(?![a-z])",
+   "(?<![a-z])(?:hotesses? de l'air|air hostess(?:es)?)(?![a-z])",
+   "(?:ال)?مضيف(?:ه|ات)? (?:ال)?(?:طيران|جويه|جويات)",
+   "(?:الدوله|البلد|الجهه|الشركه|المدينه|الولايه) المضيف(?:ه)?",
+   "(?<![a-z])promoteurs? immobiliers?(?![a-z])",
+   "(?<![a-z])(?:chambres?|maisons?|tables?) d'hotes?(?![a-z])",
+   "(?<![a-z])(?:accueillir|recevoir|orienter|accompagner|guider|renseigner|servir|accueil (?:de |des )) ?(?:nos |les |des |vos |ses |leurs )?hotes(?![a-z])",
+   "(?<![a-z])(?:nos|vos) hotes(?![a-z])(?! ?(?:et|ou|/|&|-))",
+   "(?<![a-z])(?:to|will|can) host(?![a-z])"
+  ],
+  "female": [
+   "(?<![a-z])(?:hotesse|hotess|hostess)(?:s|es)?(?![a-z])",
+   "مضيف(?:ه|ات|تين)|هوستس|هوستيس|هوستاس|هوتيس|هوتاس"
+  ],
+  "open_to_men": [
+   "(?<![a-z])(?:hotes?|hosts?|stewards?|animateurs?|promoteurs?)(?![a-z])",
+   "(?<![a-z])(?:h ?/ ?f|f ?/ ?h)(?![a-z])",
+   "(?<![a-z])hommes?(?:\\(s\\))? ?(?:et ?/ ?ou|et|ou|/|-|,|&|\\+|\\|)? ?femmes?(?![a-z])",
+   "(?<![a-z])femmes?(?:\\(s\\))? ?(?:et ?/ ?ou|et|ou|/|-|,|&|\\+|\\|)? ?hommes?(?![a-z])",
+   "(?<![a-z])aux hommes(?![a-z])",
+   "(?<![a-z])masculins?(?:\\(es?\\))? ?(?:et ?/ ?ou|et|ou|/|-|,|&|\\+|\\|)? ?feminin",
+   "(?<![a-z])feminin(?:s|es?)?(?:\\(es?\\))? ?(?:et ?/ ?ou|et|ou|/|-|,|&|\\+|\\|)? ?masculin",
+   "(?<![a-z])garcons?(?![a-z])",
+   "(?:مضيف|منشط)(?!ه|ات|تين)",
+   "جنسين",
+   "(?:ذكور|ذكر) ?(?:و ?/ ?او|او|و|/|-|،|,)? ?(?:ال)?(?:اناث|انثي)|(?:اناث|انثي) ?(?:و ?/ ?او|او|و|/|-|،|,)? ?(?:ال)?(?:ذكور|ذكر)",
+   "(?:رجال|رجالا) ?(?:و ?/ ?او|او|و|/|-|،|,)? ?(?:ال)?نساء|نساء ?(?:و ?/ ?او|او|و|/|-|،|,)? ?(?:ال)?رجال"
+  ]
+ },
+ "not_offer": [
+  "\\([0-9]{1,5}\\) apply .{1,120} filter$",
+  "^tous les emplois emplois ",
+  "^competences cles ?:(?:[^.]{0,60} - ){3,}[^.]{0,60}$"
+ ]
 }

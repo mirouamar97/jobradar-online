@@ -247,10 +247,29 @@ def _negated(tn: str, at: int, negations: list[str]) -> bool:
     return any(before == n or before.endswith(" " + n) for n in negations)
 
 
-def scam_hits(prepared: str, rules: dict) -> list[str]:
-    """Signes d'arnaque / argent / documents ; « sans frais d'inscription » n'en est pas un."""
+def scam_hits(prepared: str, rules: dict, key: str = "scam_flags") -> list[str]:
+    """Mots de la liste [key] presents ; « sans frais d'inscription » n'en est pas un.
+    « scam_flags » : argent ou papiers demandes, l'offre est ecartee. « warn_flags » : mots ambigus, simple alerte."""
     negations = [normalize(x) for x in rules["negations"]]
-    return [w for w in rules["scam_flags"] if any(not _negated(prepared, i, negations) for i in _occurrences(prepared, w))]
+    return [w for w in rules[key] if any(not _negated(prepared, i, negations) for i in _occurrences(prepared, w))]
+
+
+def is_hostess(text: str, rules: dict | None = None) -> bool:
+    """Annonce hotesse sans poste explicitement ouvert aux hommes : meme decision que core/HostessOffer de l'appli."""
+    h = (rules or default_rules())["hostess"]
+    n = normalize(text)
+    for rx in h["other_meanings"]:
+        n = re.sub(rx, " ", n)
+    return any(re.search(rx, n) for rx in h["female"]) and not any(re.search(rx, n) for rx in h["open_to_men"])
+
+
+def excluded_word(tn: str, text: str, rules: dict) -> str:
+    """Premier mot d'exclusion present ("" sinon). « filles uniquement » n'ecarte jamais une annonce hotesse (D1)."""
+    first = next((w for w in rules["exclude"] if mentions(tn, w)), "")
+    if first:
+        return first
+    women = next((w for w in rules["women_only"] if mentions(tn, w)), "")
+    return "" if not women or is_hostess(text, rules) else women
 
 
 def far_city(prepared: str, rules: dict) -> str:
@@ -273,27 +292,34 @@ def far_city(prepared: str, rules: dict) -> str:
 
 
 def score_offer(text: str, date: str, rules: dict, now: datetime, job_site: bool = False) -> dict:
-    """Note de 0 a 10 ; negative quand un filtre dur ecarte l'offre (exclu, pas un recrutement, ancienne, experience, loin).
+    """Note de 0 a 10 ; negative quand un filtre dur ecarte l'offre (exclu, pas un recrutement, ancienne, loin).
+    L'experience demandee ne change pas la note (D2) : l'offre est seulement marquee et classee un peu plus bas.
     [job_site] : la carte vient d'un site d'emploi (chaque carte est une offre) ; vaut un mot de recrutement.
     Meme calcul que l'appli (core/rank/CollectorScore.kt) et l'extension (scoring.js), verifie par golden_cases.json."""
     tn = prepare(text, rules)
-    res = {"score": 0, "reasons": [], "scam": [], "event": False, "years": 0}
-    for w in rules["exclude"]:
-        if mentions(tn, w):
-            res.update(score=-100, reasons=["exclu: " + w])
-            return res
+    res = {"score": 0, "reasons": [], "scam": [], "warn": [], "event": False, "years": 0}
+    plain = normalize(text)
+    if any(re.search(rx, plain) for rx in rules["not_offer"]):      # menu ou filtre d'un site, pas une annonce
+        res.update(score=-100, reasons=["annonce sans recrutement"])
+        return res
+    excluded = excluded_word(tn, text, rules)
+    if excluded:
+        res.update(score=-100, reasons=["exclu: " + excluded])
+        return res
     job_hits = [w for w in rules["job_words"] if has_word(tn, w)] or (["(site d'emploi)"] if job_site else [])
     role_hits = sorted(((w, p) for w, p in rules["roles"].items() if has_word(tn, w)), key=lambda x: -x[1])
     loc_hits = sorted(((w, p) for w, p in rules["locations"].items() if has_word(tn, w)), key=lambda x: -x[1])
     s = min(len(job_hits), 2) + sum(p for _, p in role_hits[:3])
     if loc_hits:
         s += loc_hits[0][1]
-    s += sum(p for w, p in rules["penalties"].items() if has(tn, w))
+    penalty = sum(p for w, p in rules["penalties"].items() if has(tn, w))
+    s += penalty
     if mobiles(text) or emails(text):
         s += 1
     res["scam"] = scam_hits(tn, rules)
     if res["scam"]:
         s -= 2
+    res["warn"] = scam_hits(tn, rules, "warn_flags")      # affichage seulement : aucun effet sur la note
     context_only = {normalize(w) for w in rules["context_only"]}
     only_context = bool(role_hits) and all(normalize(w) in context_only for w, _ in role_hits)
     if not job_hits and (not role_hits or only_context):
@@ -307,14 +333,14 @@ def score_offer(text: str, date: str, rules: dict, now: datetime, job_site: bool
     if age is not None and age > rules["max_age_days"]:
         res.update(score=-50, reasons=[f"ancien ({age:.0f} j)"])
         return res
-    if res["years"] > rules["max_experience_years"]:
-        res.update(score=-40, reasons=[f"experience: {res['years']} ans"])
-        return res
     far = far_city(tn, rules)
     if far:
         res.update(score=-30, reasons=["loin: " + far])
         return res
     res["score"] = max(0, min(10, s))
+    # Un metier hors profil (penalite) descend dans le classement mais ne retire jamais une annonce gardee sans elle.
+    if penalty < 0 and min(10, s - penalty) >= rules["min_score"]:
+        res["score"] = max(res["score"], rules["min_score"])
     res["reasons"] = [w for w, _ in role_hits[:3]] + [w for w, _ in loc_hits[:1]]
     return res
 
@@ -471,7 +497,8 @@ def build_record(item: dict, source_name: str, rules: dict, now: datetime) -> di
         "text": text[:1500], "status": "new", "salary": "",
         "whatsapp_url": ("https://wa.me/213" + re.sub(r"\D", "", phones[0])[1:]) if phones else "",
         "gig_badge": "\U0001F3AA معارض وأحداث" if r["event"] else "",
-        "event": r["event"], "years_required": r["years"], "senior": r["years"] >= 3,
+        "event": r["event"], "years_required": r["years"], "senior": r["years"] > rules["max_experience_years"],
+        "warnings": r["warn"],
     }
 
 
@@ -486,7 +513,8 @@ def merge(old: list[dict], new: list[dict], now: datetime) -> list[dict]:
     cutoff = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%dT%H:%M")
     kept = [o for o in by_uid.values() if str(o.get("found_at", "")) >= cutoff]
     kept.sort(key=lambda o: str(o.get("found_at", "")), reverse=True)                       # le plus recent d'abord...
-    kept.sort(key=lambda o: (-int(bool(o.get("event"))), -int(o.get("score", 0))))           # ...puis evenementiel, puis note
+    # ...puis evenementiel, puis note ; a note egale, l'offre qui demande plus de 2 ans passe juste apres.
+    kept.sort(key=lambda o: (-int(bool(o.get("event"))), -int(o.get("score", 0)), int(bool(o.get("senior")))))
     return kept[:MAX_OFFERS]
 
 

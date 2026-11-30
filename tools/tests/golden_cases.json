@@ -5,6 +5,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": true,
     "mobiles": [
@@ -13,13 +14,14 @@
     "normalized": "agence evenementielle recrute 5 animateurs et hotesses pour le salon safex, pins maritimes, debutants acceptes. contact 0555 12 34 56",
     "reasons": [
      "animateur",
-     "safex",
      "hôtesse",
+     "safex",
      "pins maritimes"
     ],
     "required_years": 0,
     "scam": [],
     "score": 10,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -32,6 +34,7 @@
      "rh@agence-event.dz"
     ],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -45,6 +48,7 @@
     "required_years": 0,
     "scam": [],
     "score": 10,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -55,6 +59,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": true,
     "mobiles": [
@@ -70,6 +75,7 @@
     "required_years": 0,
     "scam": [],
     "score": 10,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -80,6 +86,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -93,6 +100,7 @@
     "required_years": 1,
     "scam": [],
     "score": 10,
+    "warn": [],
     "years": 1
    },
    "job_site": false,
@@ -103,16 +111,19 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
-    "keep": false,
+    "keep": true,
     "mobiles": [],
     "normalized": "event manager confirme, 5 ans d'experience minimum, alger, recrute immediatement",
     "reasons": [
-     "experience: 5 ans"
+     "event",
+     "alger"
     ],
     "required_years": 5,
     "scam": [],
-    "score": -40,
+    "score": 5,
+    "warn": [],
     "years": 5
    },
    "job_site": false,
@@ -123,16 +134,20 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
-    "keep": false,
+    "keep": true,
     "mobiles": [],
     "normalized": "chef de projet evenementiel, recrute, confirme / experimente (3 a 5 ans), alger",
     "reasons": [
-     "experience: 3 ans"
+     "événementiel",
+     "evenementiel",
+     "alger"
     ],
     "required_years": 3,
     "scam": [],
-    "score": -40,
+    "score": 10,
+    "warn": [],
     "years": 3
    },
    "job_site": false,
@@ -143,6 +158,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -155,6 +171,7 @@
     "required_years": 1,
     "scam": [],
     "score": 10,
+    "warn": [],
     "years": 1
    },
    "job_site": false,
@@ -165,6 +182,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [
@@ -179,6 +197,7 @@
     "required_years": 0,
     "scam": [],
     "score": 10,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -189,6 +208,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [
@@ -202,6 +222,7 @@
     "required_years": 0,
     "scam": [],
     "score": 6,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -212,6 +233,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [],
@@ -224,6 +246,7 @@
     "required_years": 0,
     "scam": [],
     "score": 8,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -234,6 +257,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [],
@@ -245,6 +269,7 @@
     "required_years": 0,
     "scam": [],
     "score": 4,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -255,16 +280,18 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": false,
     "mobiles": [],
     "normalized": "animation de l'equipe de vente : responsable des ventes recrute a alger, 5 ans d'experience",
     "reasons": [
-     "experience: 5 ans"
+     "alger"
     ],
     "required_years": 5,
     "scam": [],
-    "score": -40,
+    "score": 2,
+    "warn": [],
     "years": 5
    },
    "job_site": false,
@@ -275,6 +302,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [],
@@ -286,6 +314,7 @@
     "required_years": 2,
     "scam": [],
     "score": 4,
+    "warn": [],
     "years": 2
    },
    "job_site": false,
@@ -296,6 +325,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": false,
     "mobiles": [],
@@ -306,6 +336,7 @@
     "required_years": 0,
     "scam": [],
     "score": -100,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -316,6 +347,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": false,
     "mobiles": [
@@ -328,6 +360,7 @@
     "required_years": 0,
     "scam": [],
     "score": -100,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -338,6 +371,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": false,
     "mobiles": [],
@@ -345,11 +379,13 @@
     "reasons": [],
     "required_years": 0,
     "scam": [
-     "frais d'inscription",
+     "frais d'inscription"
+    ],
+    "score": 0,
+    "warn": [
      "gain facile",
      "travail à domicile"
     ],
-    "score": 0,
     "years": 0
    },
    "job_site": false,
@@ -360,6 +396,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": false,
     "mobiles": [],
@@ -370,6 +407,7 @@
     "required_years": 0,
     "scam": [],
     "score": -30,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -380,6 +418,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": false,
     "mobiles": [],
@@ -390,6 +429,7 @@
     "required_years": 0,
     "scam": [],
     "score": -30,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -400,6 +440,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -411,7 +452,8 @@
     ],
     "required_years": 0,
     "scam": [],
-    "score": 7,
+    "score": 8,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -422,6 +464,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": false,
     "mobiles": [],
@@ -432,6 +475,7 @@
     "required_years": 0,
     "scam": [],
     "score": -50,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -442,6 +486,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -453,7 +498,8 @@
     ],
     "required_years": 0,
     "scam": [],
-    "score": 7,
+    "score": 8,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -464,6 +510,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": false,
     "mobiles": [],
@@ -474,6 +521,7 @@
     "required_years": 0,
     "scam": [],
     "score": -50,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -484,6 +532,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -495,6 +544,7 @@
     "required_years": 0,
     "scam": [],
     "score": 5,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -505,6 +555,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -516,6 +567,7 @@
     "required_years": 0,
     "scam": [],
     "score": 6,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -526,6 +578,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -537,6 +590,7 @@
     "required_years": 0,
     "scam": [],
     "score": 5,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -547,6 +601,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [],
@@ -558,6 +613,7 @@
     "required_years": 2,
     "scam": [],
     "score": 5,
+    "warn": [],
     "years": 2
    },
    "job_site": false,
@@ -568,16 +624,20 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
-    "keep": false,
+    "keep": true,
     "mobiles": [],
     "normalized": "مطلوب موظفه استقبال بمعرض الجزاير الدولي، خبره لا تقل عن 3 سنوات",
     "reasons": [
-     "experience: 3 ans"
+     "استقبال",
+     "معرض",
+     "الجزائر"
     ],
     "required_years": 3,
     "scam": [],
-    "score": -40,
+    "score": 8,
+    "warn": [],
     "years": 3
    },
    "job_site": false,
@@ -588,6 +648,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": false,
     "mobiles": [],
@@ -598,6 +659,7 @@
     "required_years": 0,
     "scam": [],
     "score": 2,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -608,6 +670,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": false,
     "mobiles": [],
@@ -618,6 +681,7 @@
     "required_years": 0,
     "scam": [],
     "score": -100,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -628,6 +692,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": false,
     "mobiles": [],
@@ -638,6 +703,7 @@
     "required_years": 0,
     "scam": [],
     "score": -100,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -648,6 +714,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -660,6 +727,7 @@
     "required_years": 0,
     "scam": [],
     "score": 10,
+    "warn": [],
     "years": 0
    },
    "job_site": true,
@@ -670,16 +738,19 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
-    "keep": false,
+    "keep": true,
     "mobiles": [],
     "normalized": "technicien de maintenance, alger, 3 ans d'experience",
     "reasons": [
-     "experience: 3 ans"
+     "technicien",
+     "alger"
     ],
     "required_years": 3,
     "scam": [],
-    "score": -40,
+    "score": 4,
+    "warn": [],
     "years": 3
    },
    "job_site": true,
@@ -692,6 +763,7 @@
      "recrutement@event-pro.dz"
     ],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": true,
     "mobiles": [
@@ -704,7 +776,8 @@
     ],
     "required_years": 0,
     "scam": [],
-    "score": 8,
+    "score": 9,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -715,18 +788,21 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
-    "keep": false,
+    "keep": true,
     "mobiles": [
      "0771 22 33 44"
     ],
     "normalized": "recrute caissier(ere) pour superette a bab ezzouar, 0771 22 33 44, experience 6 ans",
     "reasons": [
-     "experience: 6 ans"
+     "caissier",
+     "bab ezzouar"
     ],
     "required_years": 6,
     "scam": [],
-    "score": -40,
+    "score": 7,
+    "warn": [],
     "years": 6
    },
    "job_site": false,
@@ -737,6 +813,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [
@@ -750,6 +827,7 @@
     "required_years": 0,
     "scam": [],
     "score": 5,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -760,19 +838,21 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": true,
     "mobiles": [],
     "normalized": "hotesses et stewards recherches pour le salon sila, du 28 octobre au 7 novembre, pins maritimes",
     "reasons": [
-     "sila",
      "hôtesse",
+     "sila",
      "salon",
      "pins maritimes"
     ],
     "required_years": 0,
     "scam": [],
     "score": 10,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -783,16 +863,18 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": false,
     "mobiles": [],
     "normalized": "recrutement massif sans diplome, inbox pour plus d'infos, gain 100000 da par semaine",
     "reasons": [],
     "required_years": 0,
-    "scam": [
+    "scam": [],
+    "score": 1,
+    "warn": [
      "inbox"
     ],
-    "score": 0,
     "years": 0
    },
    "job_site": false,
@@ -803,16 +885,18 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": false,
     "mobiles": [],
     "normalized": "recherche developpeur web, teletravail, 4 ans d'experience, entreprise basee a alger",
     "reasons": [
-     "experience: 4 ans"
+     "alger"
     ],
     "required_years": 4,
     "scam": [],
-    "score": -40,
+    "score": 2,
+    "warn": [],
     "years": 4
    },
    "job_site": false,
@@ -823,6 +907,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": false,
     "mobiles": [],
@@ -833,6 +918,7 @@
     "required_years": 0,
     "scam": [],
     "score": -30,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -843,19 +929,21 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": true,
     "mobiles": [],
     "normalized": "safex salon : on recrute des hotesses, merci d'envoyer photo et cv, alger",
     "reasons": [
-     "safex",
      "hôtesse",
+     "safex",
      "salon",
      "safex"
     ],
     "required_years": 0,
     "scam": [],
     "score": 10,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -866,6 +954,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [
@@ -879,6 +968,7 @@
     "required_years": 0,
     "scam": [],
     "score": 5,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -891,6 +981,7 @@
      "hr@fair-dz.com"
     ],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -902,6 +993,7 @@
     "required_years": 0,
     "scam": [],
     "score": 8,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -912,6 +1004,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": true,
     "mobiles": [
@@ -919,13 +1012,14 @@
     ],
     "normalized": "rah nkhdmou animatris f stand tae cosmetique f dar el beida, 2500 da, 0770 40 50 60",
     "reasons": [
-     "stand",
      "animatrice",
+     "stand",
      "dar el beida"
     ],
     "required_years": 0,
     "scam": [],
     "score": 10,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -936,6 +1030,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": true,
     "mobiles": [
@@ -943,14 +1038,15 @@
     ],
     "normalized": "khasna hotess l salon f safex had semana 0555 70 80 90",
     "reasons": [
-     "safex",
      "hôtesse",
+     "safex",
      "salon",
      "safex"
     ],
     "required_years": 0,
     "scam": [],
     "score": 10,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -961,6 +1057,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": false,
     "mobiles": [],
@@ -971,6 +1068,7 @@
     "required_years": 0,
     "scam": [],
     "score": -100,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -981,6 +1079,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": true,
     "keep": false,
     "mobiles": [],
@@ -991,6 +1090,7 @@
     "required_years": 0,
     "scam": [],
     "score": -100,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -1001,6 +1101,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -1011,7 +1112,8 @@
     ],
     "required_years": 0,
     "scam": [],
-    "score": 7,
+    "score": 8,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -1022,6 +1124,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -1034,6 +1137,7 @@
     "required_years": 1,
     "scam": [],
     "score": 10,
+    "warn": [],
     "years": 1
    },
    "job_site": false,
@@ -1044,6 +1148,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -1053,7 +1158,8 @@
     ],
     "required_years": 0,
     "scam": [],
-    "score": 5,
+    "score": 6,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -1064,6 +1170,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [],
@@ -1076,6 +1183,7 @@
     "required_years": 0,
     "scam": [],
     "score": 8,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -1086,6 +1194,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": true,
     "mobiles": [],
@@ -1097,6 +1206,7 @@
     "required_years": 0,
     "scam": [],
     "score": 7,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -1107,6 +1217,7 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
     "keep": false,
     "mobiles": [],
@@ -1117,6 +1228,7 @@
     "required_years": 0,
     "scam": [],
     "score": -30,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -1127,6 +1239,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [
@@ -1140,6 +1253,7 @@
     "required_years": 0,
     "scam": [],
     "score": 7,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -1150,13 +1264,14 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": true,
     "is_event": true,
     "keep": false,
     "mobiles": [],
     "normalized": "recrute hotesses salon safex, envoyez la copie de votre carte d'identite",
     "reasons": [
-     "safex",
      "hôtesse",
+     "safex",
      "salon",
      "safex"
     ],
@@ -1165,6 +1280,7 @@
      "copie de votre carte d'identité"
     ],
     "score": 10,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -1175,6 +1291,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": false,
     "mobiles": [],
@@ -1182,10 +1299,12 @@
     "reasons": [],
     "required_years": 0,
     "scam": [
-     "عمل من المنزل",
      "ادفع مبلغ"
     ],
     "score": 0,
+    "warn": [
+     "عمل من المنزل"
+    ],
     "years": 0
    },
    "job_site": false,
@@ -1196,6 +1315,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [],
@@ -1206,6 +1326,7 @@
     "required_years": 0,
     "scam": [],
     "score": 4,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -1216,16 +1337,19 @@
    "expect": {
     "emails": [],
     "event": true,
+    "hostess": false,
     "is_event": true,
-    "keep": false,
+    "keep": true,
     "mobiles": [],
     "normalized": "مطلوب منشطين خبره خمس سنوات بالعاصمه",
     "reasons": [
-     "experience: 5 ans"
+     "منشط",
+     "العاصمة"
     ],
     "required_years": 5,
     "scam": [],
-    "score": -40,
+    "score": 7,
+    "warn": [],
     "years": 5
    },
    "job_site": false,
@@ -1236,8 +1360,9 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
-    "keep": false,
+    "keep": true,
     "mobiles": [
      "0562 33 44 55"
     ],
@@ -1247,7 +1372,8 @@
     ],
     "required_years": 0,
     "scam": [],
-    "score": 0,
+    "score": 3,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -1258,6 +1384,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [
@@ -1271,6 +1398,7 @@
     "required_years": 0,
     "scam": [],
     "score": 8,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
@@ -1281,6 +1409,7 @@
    "expect": {
     "emails": [],
     "event": false,
+    "hostess": false,
     "is_event": false,
     "keep": true,
     "mobiles": [
@@ -1295,10 +1424,614 @@
     "required_years": 0,
     "scam": [],
     "score": 7,
+    "warn": [],
     "years": 0
    },
    "job_site": false,
    "text": "Société recrute inventoristes pour inventaire de 3 jours à Rouiba, 0554 55 77 99"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": true,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [
+     "0555 12 34 56"
+    ],
+    "normalized": "recrute hotesses pour salon a alger, filles uniquement, 0555 12 34 56",
+    "reasons": [
+     "hôtesse",
+     "salon",
+     "alger"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 10,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Recrute hôtesses pour salon à Alger, filles uniquement, 0555 12 34 56"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "recrute vendeuse a alger, filles uniquement",
+    "reasons": [
+     "vendeuse",
+     "alger"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 5,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Recrute vendeuse à Alger, filles uniquement"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": true,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [
+     "0555 12 34 56"
+    ],
+    "normalized": "مطلوب مضيفات للمعرض بالعاصمه، للبنات فقط، 0555 12 34 56",
+    "reasons": [
+     "مضيف",
+     "معرض",
+     "العاصمة"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 10,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "مطلوب مضيفات للمعرض بالعاصمة، للبنات فقط، 0555 12 34 56"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
+    "keep": true,
+    "mobiles": [
+     "0555 12 34 56"
+    ],
+    "normalized": "societe multinationale recrute vendeur a bab ezzouar, 0555 12 34 56",
+    "reasons": [
+     "vendeur",
+     "bab ezzouar"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 8,
+    "warn": [
+     "multinationale"
+    ],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Société multinationale recrute vendeur à Bab Ezzouar, 0555 12 34 56"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": true,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "recrute hotesses pour degustation a alger, plus d'infos en inbox",
+    "reasons": [
+     "hôtesse",
+     "alger"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 7,
+    "warn": [
+     "inbox"
+    ],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Recrute hôtesses pour dégustation à Alger, plus d'infos en inbox"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [
+     "rh@banque-demo.dz"
+    ],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "banque d'investissement recrute receptionniste a hydra, rh@banque-demo.dz",
+    "reasons": [
+     "réceptionniste",
+     "hydra"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 6,
+    "warn": [
+     "investissement"
+    ],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Banque d'investissement recrute réceptionniste à Hydra, rh@banque-demo.dz"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
+    "keep": true,
+    "mobiles": [
+     "0770 11 22 33"
+    ],
+    "normalized": "cherche serveur pour restaurant a kouba, retraite accepte, 0770 11 22 33",
+    "reasons": [
+     "serveur",
+     "kouba"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 6,
+    "warn": [
+     "retraité"
+    ],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Cherche serveur pour restaurant à Kouba, retraité accepté, 0770 11 22 33"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "plateforme crypto recrute teleconseillers a alger",
+    "reasons": [
+     "téléconseiller",
+     "alger"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 5,
+    "warn": [
+     "crypto"
+    ],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Plateforme crypto recrute téléconseillers à Alger"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
+    "keep": false,
+    "mobiles": [],
+    "normalized": "recrute commerciaux, travail a domicile, revenu passif",
+    "reasons": [],
+    "required_years": 0,
+    "scam": [],
+    "score": 1,
+    "warn": [
+     "revenu passif",
+     "travail à domicile"
+    ],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Recrute commerciaux, travail à domicile, revenu passif"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": false,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "recrute animateur pour salon a alger, experience 10 ans",
+    "reasons": [
+     "animateur",
+     "salon",
+     "alger"
+    ],
+    "required_years": 10,
+    "scam": [],
+    "score": 9,
+    "warn": [],
+    "years": 10
+   },
+   "job_site": false,
+   "text": "Recrute animateur pour salon à Alger, expérience 10 ans"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "ingenieur systemes d'information, etac, oued smar, el harrach, alger",
+    "reasons": [
+     "el harrach"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 3,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": true,
+   "text": "Ingénieur systèmes d'information, ETAC, Oued Smar, El Harrach, Alger"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": true,
+    "keep": false,
+    "mobiles": [],
+    "normalized": "evenementiel, hote(sse), accueil (2) apply evenementiel, hote(sse), accueil filter",
+    "reasons": [
+     "annonce sans recrutement"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": -100,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Évènementiel, hôte(sse), accueil (2) Apply Évènementiel, hôte(sse), accueil filter"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
+    "keep": false,
+    "mobiles": [],
+    "normalized": "tous les emplois emplois management emplois it emplois commercial",
+    "reasons": [
+     "annonce sans recrutement"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": -100,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Tous les emplois Emplois Management Emplois IT Emplois Commercial"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
+    "keep": false,
+    "mobiles": [],
+    "normalized": "competences cles : contentieux - droit - droit commercial - droit des contrats - droit fiscal - fiscalite",
+    "reasons": [
+     "annonce sans recrutement"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": -100,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Compétences clés : Contentieux - Droit - Droit Commercial - Droit des Contrats - Droit Fiscal - Fiscalité"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": false,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "recrutons des hotes et hotesses pour le salon safex",
+    "reasons": [
+     "hôte",
+     "hôtesse",
+     "safex",
+     "safex"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 10,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Recrutons des hôtes et hôtesses pour le salon SAFEX"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "hote(sse) d'accueil (h/f), rouiba, recrute",
+    "reasons": [
+     "hôte",
+     "accueil",
+     "rouiba"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 6,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Hôte(sse) d'accueil (H/F), Rouiba, recrute"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": false,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "hotesse de caisse pour supermarche a alger, recrute",
+    "reasons": [
+     "hôtesse",
+     "alger"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 7,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Hôtesse de caisse pour supermarché à Alger, recrute"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": false,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "air algerie recrute des hotesses de l'air",
+    "reasons": [
+     "hôtesse"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 6,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Air Algérie recrute des hôtesses de l'air"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": false,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "مطلوب مضيفين ومضيفات لمعرض بالعاصمه",
+    "reasons": [
+     "مضيف",
+     "معرض",
+     "العاصمة"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 9,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "مطلوب مضيفين ومضيفات لمعرض بالعاصمة"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": true,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "مطلوب هوتيسه للمعرض",
+    "reasons": [
+     "معرض"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 5,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "مطلوب هوتيسة للمعرض"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": true,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "promoteur immobilier recrute des hotesses d'accueil a hydra",
+    "reasons": [
+     "hôtesse",
+     "promoteur",
+     "accueil",
+     "hydra"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 10,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Promoteur immobilier recrute des hôtesses d'accueil à Hydra"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": true,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "hotesse : accueil des hotes vip, recrute a alger",
+    "reasons": [
+     "hôte",
+     "hôtesse",
+     "accueil",
+     "alger"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 10,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Hôtesse : accueil des hôtes VIP, recrute à Alger"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": false,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "الدوله المضيفه للمعرض تبحث عن سايقين",
+    "reasons": [
+     "مضيف",
+     "معرض"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 7,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "الدولة المضيفة للمعرض تبحث عن سائقين"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": true,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [
+     "0555 12 34 56"
+    ],
+    "normalized": "nous cherchons des hotesses, pas de frais d'inscription, 0555 12 34 56",
+    "reasons": [
+     "hôtesse"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 7,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Nous cherchons des hôtesses, pas de frais d'inscription, 0555 12 34 56"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": true,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "recrute hotesses, frais de formation pris en charge, alger",
+    "reasons": [
+     "hôtesse",
+     "alger"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 7,
+    "warn": [
+     "frais de formation"
+    ],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Recrute hôtesses, frais de formation pris en charge, Alger"
   }
  ],
  "now": "2026-11-18T09:00"
