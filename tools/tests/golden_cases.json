@@ -1441,7 +1441,7 @@
     "mobiles": [
      "0555 12 34 56"
     ],
-    "normalized": "recrute hotesses pour salon a alger, filles uniquement, 0555 12 34 56",
+    "normalized": "recrute hotesses pour salon a alger, pour filles uniquement, 0555 12 34 56",
     "reasons": [
      "hôtesse",
      "salon",
@@ -1454,7 +1454,7 @@
     "years": 0
    },
    "job_site": false,
-   "text": "Recrute hôtesses pour salon à Alger, filles uniquement, 0555 12 34 56"
+   "text": "Recrute hôtesses pour salon à Alger, pour filles uniquement, 0555 12 34 56"
   },
   {
    "date": "",
@@ -1463,21 +1463,20 @@
     "event": false,
     "hostess": false,
     "is_event": false,
-    "keep": true,
+    "keep": false,
     "mobiles": [],
-    "normalized": "recrute vendeuse a alger, filles uniquement",
+    "normalized": "recrute vendeuse a alger, pour filles uniquement",
     "reasons": [
-     "vendeuse",
-     "alger"
+     "exclu: pour filles uniquement"
     ],
     "required_years": 0,
     "scam": [],
-    "score": 5,
+    "score": -100,
     "warn": [],
     "years": 0
    },
    "job_site": false,
-   "text": "Recrute vendeuse à Alger, filles uniquement"
+   "text": "Recrute vendeuse à Alger, pour filles uniquement"
   },
   {
    "date": "",

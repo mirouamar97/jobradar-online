@@ -84,8 +84,8 @@ SAMPLES: list[tuple[str, str, bool]] = [
     ("مطلوب سرفور في باب الزوار ٠٥٥٠١٢٣٤٥٦", "", False),
     ("Société recrute inventoristes pour inventaire de 3 jours à Rouiba, 0554 55 77 99", "", False),
     # plan v4c (W3) : annonces hotesse, mots ambigus, experience, penalites, pages de navigation
-    ("Recrute hôtesses pour salon à Alger, filles uniquement, 0555 12 34 56", "", False),
-    ("Recrute vendeuse à Alger, filles uniquement", "", False),
+    ("Recrute hôtesses pour salon à Alger, pour filles uniquement, 0555 12 34 56", "", False),
+    ("Recrute vendeuse à Alger, pour filles uniquement", "", False),
     ("مطلوب مضيفات للمعرض بالعاصمة، للبنات فقط، 0555 12 34 56", "", False),
     ("Société multinationale recrute vendeur à Bab Ezzouar, 0555 12 34 56", "", False),
     ("Recrute hôtesses pour dégustation à Alger, plus d'infos en inbox", "", False),
