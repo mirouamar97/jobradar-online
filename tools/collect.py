@@ -18,6 +18,7 @@ import sys
 import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, unquote, urljoin, urlparse
 
@@ -48,21 +49,26 @@ def normalize(text: str) -> str:
 _LATIN = re.compile(r"[a-z0-9' \-]+")
 
 
+# Des centaines de mots dans rules.json : le cache interne de « re » (512 motifs) ne suffit pas.
+_word = lru_cache(maxsize=None)(normalize)
+_rx = lru_cache(maxsize=None)(re.compile)
+
+
 def has(tn: str, word: str) -> bool:
     """Mot (latin : debut de mot ; arabe : inclusion), comme Scorer.has de l'appli."""
-    w = normalize(word)
+    w = _word(word)
     if not w:
         return False
     if _LATIN.fullmatch(w):
-        return re.search(r"(?<![a-z0-9])" + re.escape(w), tn) is not None
+        return w in tn and _rx(r"(?<![a-z0-9])" + re.escape(w)).search(tn) is not None
     return w in tn
 
 
 def has_word(tn: str, word: str) -> bool:
     """Mot entier (+ pluriel/feminin simple) pour le latin : 'stand' ne trouve pas 'standard'."""
-    w = normalize(word)
+    w = _word(word)
     if _LATIN.fullmatch(w):
-        return re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?:s|e|es)?(?![a-z0-9])", tn) is not None
+        return w in tn and _rx(r"(?<![a-z0-9])" + re.escape(w) + r"(?:s|e|es)?(?![a-z0-9])").search(tn) is not None
     return w in tn
 
 
@@ -162,104 +168,196 @@ def age_days(date_text: str, now: datetime) -> float | None:
     return None
 
 
-# ----------------------------------------------------------------------------- evenementiel et experience
+# ----------------------------------------------------------------------------- evenementiel, experience, villes, arnaques
+# Toutes les listes de mots et tous les seuils sont dans rules.json (source unique : collecteur, extension et appli).
 
-EVENT_WORDS = [
-    "evenementiel", "evenementielle", "evenement", "evenements", "event", "events", "event manager", "animateur", "animatrice",
-    "animation", "hotesse", "hote d'accueil", "stand", "safex", "salon", "salons", "foire", "exposition", "degustation",
-    "regisseur", "regie", "wedding planner", "festival", "congres", "street marketing", "brand ambassador",
-    "ambassadeur de marque", "promoteur", "promotrice",
-    "منشط", "منشطة", "تنشيط", "فعاليات",
-    "ايفنت", "مضيفة", "مضيفات", "معرض", "معارض",
-]
-_EVENT_NEG = [re.compile(p) for p in (
-    r"stand[ -]?up", r"salon de (?:coiffure|the|beaute|esthetique|massage)",
-    r"anim\w* (?:de |du |des |d')?(?:contenu|digital|reseaux|social|community|3d|2d|motion|video|graphique|securite|hse)",
-    r"animation (?:3d|2d|motion|graphique|video|digitale)",
-    # gestion d'equipe / formation : pas de l'evenementiel (« animation de l'equipe de vente », « تنشيط الدورات »)
-    r"anim\w* (?:de |d'|du |des )?(?:l'|la |les )?(?:equipe|equipes|personnel|collaborateurs|reseau|formation|formations|reunion|reunions|atelier|ateliers)",
-    "تنشيط (?:ال)?(?:دورات|دوره|فريق|فرق|ورشات|ورشه|تكوين|اجتماعات)")]
+_RULES: dict | None = None
 
 
-def is_event(text: str) -> bool:
-    tn = normalize(text)
-    for neg in _EVENT_NEG:
-        tn = neg.sub(" ", tn)
-    return any(has_word(tn, w) for w in EVENT_WORDS)
+def default_rules() -> dict:
+    global _RULES
+    if _RULES is None:
+        _RULES = json.loads((HERE / "rules.json").read_text(encoding="utf8"))
+    return _RULES
 
 
-_RANGE = re.compile(r"(\d{1,2})\s*(?:a|-|to)\s*(\d{1,2})\s*(?:ans?|years?)")
-_CTX = [re.compile(p) for p in (
-    r"(?:plus de|minimum|au moins|min\.?|superieure? a)\s*(\d{1,2})\s*(?:ans?|years?)",
-    r"(\d{1,2})\s*\+?\s*(?:ans?|years?)\s*(?:d'|de )?(?:experience|exp)",
-    r"experience\s*(?:de |d'au moins |minimum |professionnelle de )?(\d{1,2})\s*(?:ans?|years?)",
-    "خبره\\s*(?:لا تقل عن |اكثر من |تفوق |تزيد عن )?(\\d{1,2})\\s*سنوات?",
-    "(\\d{1,2})\\s*سنوات?\\s*خبره")]
+def mentions(tn: str, word: str) -> bool:
+    """Latin : mot entier (+ pluriel / feminin) ; sinon inclusion."""
+    return has_word(tn, word) if _LATIN.fullmatch(_word(word)) else has(tn, word)
 
 
-def required_years(text: str) -> int:
-    tn = normalize(text)
-    best = 0
-    vals = [int(m[1]) for m in _RANGE.finditer(tn)]
-    for rx in _CTX:
-        vals += [int(m[1]) for m in rx.finditer(tn)]
-    for v in vals:
-        if 1 <= v <= 15:      # 16 et plus = un age (« 18 a 30 ans »), pas une experience
-            best = max(best, v)
-    return best
+def has_city(tn: str, word: str) -> bool:
+    """Nom de lieu : mot entier ; en arabe avec au plus deux proclitiques (و ب ل ف ك) et sans lettre apres."""
+    w = _word(word)
+    if not w or w not in tn:
+        return False
+    if _LATIN.fullmatch(w):
+        return has_word(tn, w)
+    return _rx("(?<![ء-ي])[وبلفك]{0,2}" + re.escape(w) + "(?![ء-ي])").search(tn) is not None
+
+
+def prepare(text: str, rules: dict) -> str:
+    """Texte normalise + mots canoniques des variantes darija / arabizi trouvees (rules.json « aliases »)."""
+    tn = ascii_digits(normalize(text))
+    extra = [normalize(canon) for canon, variants in rules["aliases"] if any(mentions(tn, v) for v in variants)]
+    return tn + "".join(" | " + e for e in extra)
+
+
+def _is_event(prepared: str, rules: dict) -> bool:
+    for neg in rules["event_negative"]:
+        prepared = re.sub(neg, " ", prepared)
+    return any(has_word(prepared, w) for w in rules["event_words"])
+
+
+def is_event(text: str, rules: dict | None = None) -> bool:
+    rules = rules or default_rules()
+    return _is_event(prepare(text, rules), rules)
+
+
+AROUND = 60       # « forte de plus de », « sur le marche » : toujours tout pres du nombre
+
+
+def required_years(text: str, rules: dict | None = None) -> int:
+    """Annees d'experience exigees (0 = aucune). Une fourchette compte pour sa borne basse ; l'anciennete de l'entreprise
+    (« forte de 10 ans d'experience ») et les ages (16 et plus) ne comptent pas."""
+    x = (rules or default_rules())["experience"]
+    tn = ascii_digits(normalize(text))
+    for old, new in x["number_words"]:
+        tn = tn.replace(normalize(old), new)
+
+    def company(m: re.Match) -> bool:
+        return bool(re.search(x["company_before"], tn[max(0, m.start() - AROUND):m.start()])
+                    or re.search(x["company_after"], tn[m.end():m.end() + AROUND]))
+
+    values: list[int] = []
+    spans: list[tuple[int, int]] = []
+    for rx in x["range"]:
+        for m in re.finditer(rx, tn):
+            spans.append(m.span())
+            if not company(m):
+                values.append(int(m[1]))
+    for rx in x["context"]:
+        for m in re.finditer(rx, tn):
+            if any(a <= m.start(1) < b for a, b in spans) or company(m):
+                continue
+            values.append(int(m[1]))
+    return max((v for v in values if 1 <= v <= 15), default=0)      # 16 et plus = un age (« 18 a 30 ans »)
+
+
+def _occurrences(tn: str, word: str) -> list[int]:
+    w = _word(word)
+    if not w or w not in tn:
+        return []
+    prefix = "(?<![a-z0-9])" if _LATIN.fullmatch(w) else ""
+    return [m.start() for m in _rx(prefix + re.escape(w)).finditer(tn)]
+
+
+def _negated(tn: str, at: int, negations: list[str]) -> bool:
+    before = tn[:at].rstrip()
+    return any(before == n or before.endswith(" " + n) for n in negations)
+
+
+def scam_hits(prepared: str, rules: dict, key: str = "scam_flags") -> list[str]:
+    """Mots de la liste [key] presents ; « sans frais d'inscription » n'en est pas un.
+    « scam_flags » : argent ou papiers demandes, l'offre est ecartee. « warn_flags » : mots ambigus, simple alerte."""
+    negations = [normalize(x) for x in rules["negations"]]
+    return [w for w in rules[key] if any(not _negated(prepared, i, negations) for i in _occurrences(prepared, w))]
+
+
+def is_hostess(text: str, rules: dict | None = None) -> bool:
+    """Annonce hotesse sans poste explicitement ouvert aux hommes : meme decision que core/HostessOffer de l'appli."""
+    h = (rules or default_rules())["hostess"]
+    n = normalize(text)
+    for rx in h["other_meanings"]:
+        n = re.sub(rx, " ", n)
+    return any(re.search(rx, n) for rx in h["female"]) and not any(re.search(rx, n) for rx in h["open_to_men"])
+
+
+def excluded_word(tn: str, text: str, rules: dict) -> str:
+    """Premier mot d'exclusion present ("" sinon). « filles uniquement » n'ecarte jamais une annonce hotesse (D1)."""
+    first = next((w for w in rules["exclude"] if mentions(tn, w)), "")
+    if first:
+        return first
+    women = next((w for w in rules["women_only"] if mentions(tn, w)), "")
+    return "" if not women or is_hostess(text, rules) else women
+
+
+def far_city(prepared: str, rules: dict) -> str:
+    """Ville eloignee a ecarter ("" sinon) : jamais si un lieu proche est cite ou si le travail est a distance."""
+    first = next((w for w in rules["far_cities"] if has_city(prepared, w)), "")
+    if not first or any(mentions(prepared, w) for w in rules["remote_words"]):
+        return ""
+    weak = {normalize(w) for w in rules["weak_locations"]}
+    far = {normalize(w) for w in rules["far_cities"]}
+    near = list(rules["locations"])
+    for place in rules["places"]:
+        if place["km"] <= rules["far_km"] and not any(normalize(a) in far for a in place["aliases"]):
+            near += place["aliases"]
+    if any(has_city(prepared, w) for w in near if normalize(w) not in weak):
+        return ""
+    return first
 
 
 # ----------------------------------------------------------------------------- notation
 
-_CONTEXT_ONLY = {"safex", "salon", "stand", "evenementiel", "evenement", "sila"}
-
 
 def score_offer(text: str, date: str, rules: dict, now: datetime, job_site: bool = False) -> dict:
-    """Meme principe que filtering.score_post du bot (+2 evenementiel, penalite d'experience).
-    [job_site] : la carte vient d'un site d'emploi (chaque carte est une offre) ; vaut un mot de recrutement."""
-    tn = normalize(text)
-    res = {"score": 0, "reasons": [], "scam": [], "event": False, "years": 0}
-    for w in rules["exclude"]:
-        if has_word(tn, w) if _LATIN.fullmatch(normalize(w)) else has(tn, w):
-            res.update(score=-100, reasons=["exclu: " + w])
-            return res
+    """Note de 0 a 10 ; negative quand un filtre dur ecarte l'offre (exclu, pas un recrutement, ancienne, loin).
+    L'experience demandee ne change pas la note (D2) : l'offre est seulement marquee et classee un peu plus bas.
+    [job_site] : la carte vient d'un site d'emploi (chaque carte est une offre) ; vaut un mot de recrutement.
+    Meme calcul que l'appli (core/rank/CollectorScore.kt) et l'extension (scoring.js), verifie par golden_cases.json."""
+    tn = prepare(text, rules)
+    res = {"score": 0, "reasons": [], "scam": [], "warn": [], "event": False, "years": 0}
+    plain = normalize(text)
+    if any(re.search(rx, plain) for rx in rules["not_offer"]):      # menu ou filtre d'un site, pas une annonce
+        res.update(score=-100, reasons=["annonce sans recrutement"])
+        return res
+    excluded = excluded_word(tn, text, rules)
+    if excluded:
+        res.update(score=-100, reasons=["exclu: " + excluded])
+        return res
     job_hits = [w for w in rules["job_words"] if has_word(tn, w)] or (["(site d'emploi)"] if job_site else [])
     role_hits = sorted(((w, p) for w, p in rules["roles"].items() if has_word(tn, w)), key=lambda x: -x[1])
     loc_hits = sorted(((w, p) for w, p in rules["locations"].items() if has_word(tn, w)), key=lambda x: -x[1])
     s = min(len(job_hits), 2) + sum(p for _, p in role_hits[:3])
     if loc_hits:
         s += loc_hits[0][1]
-    else:
-        far = [w for w in rules["far_cities"] if has_word(tn, w)]
-        if far:
-            s -= rules["far_penalty"]
-            res["reasons"].append("loin: " + far[0])
+    penalty = sum(p for w, p in rules["penalties"].items() if has(tn, w))
+    s += penalty
     if mobiles(text) or emails(text):
         s += 1
-    res["scam"] = [w for w in rules["scam_flags"] if has(tn, w)]
+    res["scam"] = scam_hits(tn, rules)
     if res["scam"]:
         s -= 2
-    only_context = bool(role_hits) and all(normalize(w) in _CONTEXT_ONLY for w, _ in role_hits)
+    res["warn"] = scam_hits(tn, rules, "warn_flags")      # affichage seulement : aucun effet sur la note
+    context_only = {normalize(w) for w in rules["context_only"]}
+    only_context = bool(role_hits) and all(normalize(w) in context_only for w, _ in role_hits)
     if not job_hits and (not role_hits or only_context):
         res.update(score=-100, reasons=["annonce sans recrutement"])
         return res
-    res["event"] = is_event(text)
+    res["event"] = _is_event(tn, rules)
     if res["event"]:
         s += 2
-    res["years"] = required_years(text)
-    if res["years"] >= 5:      # experience exigee : l'offre reste visible (drapeau « senior ») mais descend
-        s -= 4
-    elif res["years"] >= 3:
-        s -= 2
+    res["years"] = required_years(text, rules)
     age = age_days(date, now)
     if age is not None and age > rules["max_age_days"]:
         res.update(score=-50, reasons=[f"ancien ({age:.0f} j)"])
         return res
+    far = far_city(tn, rules)
+    if far:
+        res.update(score=-30, reasons=["loin: " + far])
+        return res
     res["score"] = max(0, min(10, s))
-    res["reasons"] += [w for w, _ in role_hits[:3]] + [w for w, _ in loc_hits[:1]]
+    # Un metier hors profil (penalite) descend dans le classement mais ne retire jamais une annonce gardee sans elle.
+    if penalty < 0 and min(10, s - penalty) >= rules["min_score"]:
+        res["score"] = max(res["score"], rules["min_score"])
+    res["reasons"] = [w for w, _ in role_hits[:3]] + [w for w, _ in loc_hits[:1]]
     return res
 
 
+def is_kept(result: dict, rules: dict) -> bool:
+    """Decision « garder » commune au collecteur, a l'extension et a l'appli."""
+    return result["score"] >= rules["min_score"] and not result["scam"]
 
 
 # ----------------------------------------------------------------------------- extraction (BeautifulSoup)
@@ -393,24 +491,48 @@ def reject_reason(item: dict, rules: dict, now: datetime) -> str:
     return ""
 
 
+# L'appli (versions publiees comprises) ne garde que les 90 premiers caracteres d'une offre du site : ce qui doit
+# retenir un envoi (mot a verifier, experience demandee) est repete tout au debut du texte.
+PREFIX_MAX = 90
+
+
+def warning_prefix(record: dict) -> str:
+    """« ⚠️ experience 8 ans · inbox — » ("" si rien a signaler). L'experience d'abord, les mots tant qu'ils tiennent."""
+    parts = []
+    if record.get("senior"):
+        parts.append(f"experience {int(record.get('years_required') or 3)} ans")
+    for word in record.get("warnings") or []:
+        if len("⚠️ " + " · ".join(parts + [word]) + " — ") <= PREFIX_MAX:
+            parts.append(word)
+    return "⚠️ " + " · ".join(parts) + " — " if parts else ""
+
+
+def mark(record: dict) -> dict:
+    """Ajoute le prefixe au texte publie, une seule fois. L'uid et la note viennent du texte d'origine."""
+    prefix = warning_prefix(record)
+    text = str(record.get("text", ""))
+    return record if not prefix or text.startswith(prefix) else dict(record, text=prefix + text)
+
+
 def build_record(item: dict, source_name: str, rules: dict, now: datetime) -> dict | None:
     text = item["text"]
     if len(text) < 25:
         return None
     r = score_offer(text, item.get("date", ""), rules, now, bool(item.get("job_site")))
-    if r["score"] < rules["min_score"] or r["scam"]:
+    if not is_kept(r, rules):
         return None
     if item.get("url") and not str(item["url"]).lower().startswith(("http://", "https://")):
         item = dict(item, url="")     # jamais de javascript:, data: ... dans offers.json (affiche par le site)
     phones = mobiles(text)
-    return {
+    return mark({
         "uid": uid_of(item), "found_at": now.strftime("%Y-%m-%dT%H:%M"), "source": source_name, "platform": item["platform"],
         "score": r["score"], "url": item["url"], "phones": ", ".join(phones), "emails": ", ".join(emails(text)),
         "text": text[:1500], "status": "new", "salary": "",
         "whatsapp_url": ("https://wa.me/213" + re.sub(r"\D", "", phones[0])[1:]) if phones else "",
         "gig_badge": "\U0001F3AA معارض وأحداث" if r["event"] else "",
-        "event": r["event"], "years_required": r["years"], "senior": r["years"] >= 3,
-    }
+        "event": r["event"], "years_required": r["years"], "senior": r["years"] > rules["max_experience_years"],
+        "warnings": r["warn"],
+    })
 
 
 def merge(old: list[dict], new: list[dict], now: datetime) -> list[dict]:
@@ -424,8 +546,9 @@ def merge(old: list[dict], new: list[dict], now: datetime) -> list[dict]:
     cutoff = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%dT%H:%M")
     kept = [o for o in by_uid.values() if str(o.get("found_at", "")) >= cutoff]
     kept.sort(key=lambda o: str(o.get("found_at", "")), reverse=True)                       # le plus recent d'abord...
-    kept.sort(key=lambda o: (-int(bool(o.get("event"))), -int(o.get("score", 0))))           # ...puis evenementiel, puis note
-    return kept[:MAX_OFFERS]
+    # ...puis evenementiel, puis note ; a note egale, l'offre qui demande plus de 2 ans passe juste apres.
+    kept.sort(key=lambda o: (-int(bool(o.get("event"))), -int(o.get("score", 0)), int(bool(o.get("senior")))))
+    return [mark(o) for o in kept[:MAX_OFFERS]]       # les fiches deja publiees recoivent aussi leur prefixe
 
 
 ALERT_MIN_SCORE = 7       # les offres tres pertinentes sont signalees rapidement
@@ -441,6 +564,8 @@ def alert_text(o: dict) -> str:
     lines = [f"🔔 عرض جديد — {o.get('score', 0)}/10 · {category}", f"📌 {title}",
              f"📍 {o.get('source', '')}", f"🕒 {o.get('found_at', '')}", "",
              str(o.get("text", ""))[:700]]
+    if o.get("warnings"):
+        lines += ["", "⚠️ تحقّق: " + " · ".join(o["warnings"])]
     if o.get("whatsapp_url"):
         lines += ["", "واتساب: " + o["whatsapp_url"]]
     elif o.get("phones"):

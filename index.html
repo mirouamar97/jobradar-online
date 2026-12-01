@@ -257,6 +257,7 @@ function offerHtml(o, i){
   const pills = [`<span class="pill src ${platformLabel(o.platform)}">${esc(o.source || "مصدر")}</span>`];
   if (o.event) pills.push(`<span class="pill event">فعاليات وتنشيط</span>`);
   if (o.senior) pills.push(`<span class="pill muted">خبرة ${+o.years_required || 3}+ سنوات</span>`);
+  if (Array.isArray(o.warnings) && o.warnings.length) pills.push(`<span class="pill muted">⚠️ تحقّق: <bdi>${esc(o.warnings.join(" · "))}</bdi></span>`);
   const acts = [];
   if (safeUrl(o.url)) acts.push(`<a class="btn filled" href="${esc(o.url)}" target="_blank" rel="noopener nofollow">فتح الإعلان</a>`);
   const deep = appLink(o.uid);
