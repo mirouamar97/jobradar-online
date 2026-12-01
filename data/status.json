@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T07:59",
- "offers": 97,
+ "generated_at": "2026-12-01T10:58",
+ "offers": 106,
  "events": 13,
  "sources": [
   {
@@ -9,13 +9,12 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 3,
+   "kept": 7,
    "error": "",
    "rejected": {
-    "note < 3": 12,
-    "ancien (22 j)": 3,
-    "ancien (19 j)": 1,
-    "ancien (26 j)": 1
+    "note < 3": 9,
+    "ancien (37 j)": 2,
+    "loin": 2
    }
   },
   {
@@ -24,12 +23,13 @@
    "kind": "page",
    "ok": true,
    "cards": 140,
-   "kept": 30,
+   "kept": 14,
    "error": "",
    "rejected": {
-    "note < 3": 107,
+    "annonce sans recrutement": 87,
+    "note < 3": 35,
+    "loin": 2,
     "exclu": 1,
-    "arnaque: investissement": 1,
     "ancien (348 j)": 1
    }
   },
@@ -48,10 +48,11 @@
    "kind": "page",
    "ok": true,
    "cards": 30,
-   "kept": 1,
+   "kept": 0,
    "error": "",
    "rejected": {
-    "note < 3": 29
+    "note < 3": 27,
+    "loin": 3
    }
   },
   {
@@ -60,14 +61,13 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 1,
+   "kept": 2,
    "error": "",
    "rejected": {
     "exclu": 11,
     "ancien (15 j)": 2,
     "ancien (23 j)": 2,
     "ancien (44 j)": 1,
-    "note < 3": 1,
     "ancien (13 j)": 1,
     "ancien (28 j)": 1
    }
@@ -105,10 +105,9 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 0,
+   "kept": 2,
    "error": "",
    "rejected": {
-    "note < 3": 2,
     "ancien (15 j)": 2,
     "ancien (22 j)": 2,
     "ancien (23 j)": 2,
@@ -151,7 +150,8 @@
    "error": "",
    "rejected": {
     "annonce sans recrutement": 11,
-    "note < 3": 8
+    "note < 3": 6,
+    "loin": 2
    }
   },
   {
@@ -172,8 +172,10 @@
    "kept": 0,
    "error": "",
    "rejected": {
-    "annonce sans recrutement": 13,
-    "note < 3": 7
+    "annonce sans recrutement": 10,
+    "note < 3": 5,
+    "loin": 4,
+    "arnaque: ادفع": 1
    }
   },
   {
