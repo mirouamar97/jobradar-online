@@ -1067,8 +1067,8 @@
   ]
  },
  "not_offer": [
-  "\\([0-9]{1,5}\\) apply .{1,120} filter$",
+  "\\([0-9]{1,5}\\) apply .{1,120}? filter(?![a-z])",
   "^tous les emplois emplois ",
-  "^competences cles ?:(?:[^.]{0,60} - ){3,}[^.]{0,60}$"
+  "^competences cles ?:(?:[^.]{0,60}? - ){3,}"
  ]
 }

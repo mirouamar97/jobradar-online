@@ -1802,6 +1802,50 @@
     "event": false,
     "hostess": false,
     "is_event": false,
+    "keep": false,
+    "mobiles": [],
+    "normalized": "commercial, vente (31) apply commercial, vente filter 🔗 https://exemple.dz/offres",
+    "reasons": [
+     "annonce sans recrutement"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": -100,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": true,
+   "text": "Commercial, vente (31) Apply Commercial, vente filter\n\n🔗 https://exemple.dz/offres"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
+    "keep": false,
+    "mobiles": [],
+    "normalized": "competences cles : contentieux - droit - droit commercial - droit fiscal - fiscalite 🔗 https://exemple.dz/offres",
+    "reasons": [
+     "annonce sans recrutement"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": -100,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": true,
+   "text": "Compétences clés : Contentieux - Droit - Droit Commercial - Droit Fiscal - Fiscalité\n\n🔗 https://exemple.dz/offres"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
     "keep": true,
     "mobiles": [],
     "normalized": "hote(sse) d'accueil (h/f), rouiba, recrute",

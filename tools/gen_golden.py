@@ -99,6 +99,8 @@ SAMPLES: list[tuple[str, str, bool]] = [
     ("Tous les emplois Emplois Management Emplois IT Emplois Commercial", "", False),
     ("Compétences clés : Contentieux - Droit - Droit Commercial - Droit des Contrats - Droit Fiscal - Fiscalité", "", False),
     ("Recrutons des hôtes et hôtesses pour le salon SAFEX", "", False),
+    ("Commercial, vente (31) Apply Commercial, vente filter\n\n🔗 https://exemple.dz/offres", "", True),
+    ("Compétences clés : Contentieux - Droit - Droit Commercial - Droit Fiscal - Fiscalité\n\n🔗 https://exemple.dz/offres", "", True),
     ("Hôte(sse) d'accueil (H/F), Rouiba, recrute", "", False),
     ("Hôtesse de caisse pour supermarché à Alger, recrute", "", False),
     ("Air Algérie recrute des hôtesses de l'air", "", False),

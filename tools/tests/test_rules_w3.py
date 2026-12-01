@@ -179,6 +179,10 @@ def test_navigation_blocks_are_not_offers(text):
     assert r["reasons"] == ["annonce sans recrutement"] and not c.is_kept(r, RULES)
 
 
+def test_navigation_block_with_its_link_is_still_not_an_offer():
+    assert not kept("Commercial, vente (31) Apply Commercial, vente filter\n\n🔗 https://exemple.dz/offres", job_site=True)
+
+
 @pytest.mark.parametrize("text", [
     "Recrute commercial, apply now, filtre à huile, Alger",
     "Compétences clés : sourire. Nous recrutons un vendeur à Alger",
