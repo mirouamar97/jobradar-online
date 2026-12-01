@@ -82,9 +82,7 @@ def test_old_senior_record_gets_the_prefix_on_merge():
 
 
 def test_alert_shows_the_warnings():
-    assert "
-⚠️ تحقّق: inbox · multinationale
-" in c.alert_text(record(WARNED))
+    assert "⚠️ تحقّق: inbox · multinationale" in c.alert_text(record(WARNED)).splitlines()
     assert "تحقّق" not in c.alert_text(record(PLAIN))
 
 
