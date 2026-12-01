@@ -112,7 +112,8 @@ def test_harmless_fees_wording_is_not_strong(text):
 def test_job_sites_of_the_app_are_exact_collector_source_names():
     boards = {c.normalize(s["name"]) for s in SOURCES["pages"] if s.get("job_site")}
     names = set(RULES["reliability"]["job_sites"])
-    assert "jobradar online" in names and names - {"jobradar online"} <= boards
+    # « Emploitic teleconseiller » : page lue par l appli seulement
+    assert "jobradar online" in names and names - {"jobradar online", "emploitic teleconseiller"} <= boards
     assert names == {c.normalize(n) for n in names}
 
 
