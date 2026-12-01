@@ -257,6 +257,20 @@
   "نحوس على خدمة"
  ],
  "scam_flags": [
+  "ادفع",
+  "رسوم تسجيل",
+  "رسوم ملف",
+  "رسوم قدرها",
+  "رسوم بقيمة",
+  "رسوم 1",
+  "رسوم 2",
+  "رسوم 3",
+  "رسوم 4",
+  "رسوم 5",
+  "رسوم 6",
+  "رسوم 7",
+  "رسوم 8",
+  "رسوم 9",
   "frais d'inscription",
   "رسوم التسجيل",
   "frais de dossier",
@@ -860,10 +874,12 @@
    "anem"
   ],
   "job_sites": [
+   "jobradar online",
    "emploitic",
-   "algeriejob",
-   "anem",
-   "jobradar online"
+   "emploitic animateur",
+   "emploitic evenementiel",
+   "emploitic hotesse",
+   "algeriejob"
   ],
   "job_board": 25,
   "ai_search": -5,
@@ -1069,6 +1085,6 @@
  "not_offer": [
   "\\([0-9]{1,5}\\) apply .{1,120}? filter(?![a-z])",
   "^tous les emplois emplois ",
-  "^competences cles ?:(?:[^.]{0,60}? - ){3,}"
+  "^competences cles ?:(?:[^.]{0,60}? - ){3}"
  ]
 }

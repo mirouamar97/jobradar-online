@@ -214,6 +214,9 @@ def is_event(text: str, rules: dict | None = None) -> bool:
     return _is_event(prepare(text, rules), rules)
 
 
+AROUND = 60       # « forte de plus de », « sur le marche » : toujours tout pres du nombre
+
+
 def required_years(text: str, rules: dict | None = None) -> int:
     """Annees d'experience exigees (0 = aucune). Une fourchette compte pour sa borne basse ; l'anciennete de l'entreprise
     (« forte de 10 ans d'experience ») et les ages (16 et plus) ne comptent pas."""
@@ -223,7 +226,8 @@ def required_years(text: str, rules: dict | None = None) -> int:
         tn = tn.replace(normalize(old), new)
 
     def company(m: re.Match) -> bool:
-        return bool(re.search(x["company_before"], tn[:m.start()]) or re.search(x["company_after"], tn[m.end():]))
+        return bool(re.search(x["company_before"], tn[max(0, m.start() - AROUND):m.start()])
+                    or re.search(x["company_after"], tn[m.end():m.end() + AROUND]))
 
     values: list[int] = []
     spans: list[tuple[int, int]] = []
@@ -487,6 +491,29 @@ def reject_reason(item: dict, rules: dict, now: datetime) -> str:
     return ""
 
 
+# L'appli (versions publiees comprises) ne garde que les 90 premiers caracteres d'une offre du site : ce qui doit
+# retenir un envoi (mot a verifier, experience demandee) est repete tout au debut du texte.
+PREFIX_MAX = 90
+
+
+def warning_prefix(record: dict) -> str:
+    """« ⚠️ experience 8 ans · inbox — » ("" si rien a signaler). L'experience d'abord, les mots tant qu'ils tiennent."""
+    parts = []
+    if record.get("senior"):
+        parts.append(f"experience {int(record.get('years_required') or 3)} ans")
+    for word in record.get("warnings") or []:
+        if len("⚠️ " + " · ".join(parts + [word]) + " — ") <= PREFIX_MAX:
+            parts.append(word)
+    return "⚠️ " + " · ".join(parts) + " — " if parts else ""
+
+
+def mark(record: dict) -> dict:
+    """Ajoute le prefixe au texte publie, une seule fois. L'uid et la note viennent du texte d'origine."""
+    prefix = warning_prefix(record)
+    text = str(record.get("text", ""))
+    return record if not prefix or text.startswith(prefix) else dict(record, text=prefix + text)
+
+
 def build_record(item: dict, source_name: str, rules: dict, now: datetime) -> dict | None:
     text = item["text"]
     if len(text) < 25:
@@ -497,7 +524,7 @@ def build_record(item: dict, source_name: str, rules: dict, now: datetime) -> di
     if item.get("url") and not str(item["url"]).lower().startswith(("http://", "https://")):
         item = dict(item, url="")     # jamais de javascript:, data: ... dans offers.json (affiche par le site)
     phones = mobiles(text)
-    return {
+    return mark({
         "uid": uid_of(item), "found_at": now.strftime("%Y-%m-%dT%H:%M"), "source": source_name, "platform": item["platform"],
         "score": r["score"], "url": item["url"], "phones": ", ".join(phones), "emails": ", ".join(emails(text)),
         "text": text[:1500], "status": "new", "salary": "",
@@ -505,7 +532,7 @@ def build_record(item: dict, source_name: str, rules: dict, now: datetime) -> di
         "gig_badge": "\U0001F3AA معارض وأحداث" if r["event"] else "",
         "event": r["event"], "years_required": r["years"], "senior": r["years"] > rules["max_experience_years"],
         "warnings": r["warn"],
-    }
+    })
 
 
 def merge(old: list[dict], new: list[dict], now: datetime) -> list[dict]:
@@ -521,7 +548,7 @@ def merge(old: list[dict], new: list[dict], now: datetime) -> list[dict]:
     kept.sort(key=lambda o: str(o.get("found_at", "")), reverse=True)                       # le plus recent d'abord...
     # ...puis evenementiel, puis note ; a note egale, l'offre qui demande plus de 2 ans passe juste apres.
     kept.sort(key=lambda o: (-int(bool(o.get("event"))), -int(o.get("score", 0)), int(bool(o.get("senior")))))
-    return kept[:MAX_OFFERS]
+    return [mark(o) for o in kept[:MAX_OFFERS]]       # les fiches deja publiees recoivent aussi leur prefixe
 
 
 ALERT_MIN_SCORE = 7       # les offres tres pertinentes sont signalees rapidement
@@ -537,6 +564,8 @@ def alert_text(o: dict) -> str:
     lines = [f"🔔 عرض جديد — {o.get('score', 0)}/10 · {category}", f"📌 {title}",
              f"📍 {o.get('source', '')}", f"🕒 {o.get('found_at', '')}", "",
              str(o.get("text", ""))[:700]]
+    if o.get("warnings"):
+        lines += ["", "⚠️ تحقّق: " + " · ".join(o["warnings"])]
     if o.get("whatsapp_url"):
         lines += ["", "واتساب: " + o["whatsapp_url"]]
     elif o.get("phones"):

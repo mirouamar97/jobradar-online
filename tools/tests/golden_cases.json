@@ -1299,6 +1299,7 @@
     "reasons": [],
     "required_years": 0,
     "scam": [
+     "ادفع",
      "ادفع مبلغ"
     ],
     "score": 0,
@@ -2075,6 +2076,128 @@
    },
    "job_site": false,
    "text": "Recrute hôtesses, frais de formation pris en charge, Alger"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": false,
+    "is_event": true,
+    "keep": false,
+    "mobiles": [],
+    "normalized": "مطلوب منشطين لمعرض بالعاصمه، ادفع 2000 دج للتسجيل",
+    "reasons": [
+     "منشط",
+     "معرض",
+     "العاصمة"
+    ],
+    "required_years": 0,
+    "scam": [
+     "ادفع"
+    ],
+    "score": 7,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "مطلوب منشطين لمعرض بالعاصمة، ادفع 2000 دج للتسجيل"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": false,
+    "is_event": true,
+    "keep": false,
+    "mobiles": [],
+    "normalized": "مطلوب منشطين لمعرض بالعاصمه، رسوم ٣٠٠٠ دج",
+    "reasons": [
+     "منشط",
+     "معرض",
+     "العاصمة"
+    ],
+    "required_years": 0,
+    "scam": [
+     "رسوم 3"
+    ],
+    "score": 7,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "مطلوب منشطين لمعرض بالعاصمة، رسوم ٣٠٠٠ دج"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": false,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "مطلوب منشطين لتنشيط حصص رسوم متحركه للاطفال بالعاصمه",
+    "reasons": [
+     "منشط",
+     "العاصمة"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 7,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "مطلوب منشطين لتنشيط حصص رسوم متحركة للأطفال بالعاصمة"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": false,
+    "hostess": false,
+    "is_event": false,
+    "keep": false,
+    "mobiles": [],
+    "normalized": "competences cles : a - b - c - d - e",
+    "reasons": [
+     "annonce sans recrutement"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": -100,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": true,
+   "text": "competences cles : a - b - c - d - e"
+  },
+  {
+   "date": "",
+   "expect": {
+    "emails": [],
+    "event": true,
+    "hostess": false,
+    "is_event": true,
+    "keep": true,
+    "mobiles": [],
+    "normalized": "agence forte de plus de 12 ans d'experience dans l'evenementiel recrute des animateurs a alger",
+    "reasons": [
+     "animateur",
+     "événementiel",
+     "evenementiel",
+     "alger"
+    ],
+    "required_years": 0,
+    "scam": [],
+    "score": 10,
+    "warn": [],
+    "years": 0
+   },
+   "job_site": false,
+   "text": "Agence forte de plus de 12 ans d'expérience dans l'événementiel recrute des animateurs à Alger"
   }
  ],
  "now": "2026-11-18T09:00"

@@ -111,6 +111,11 @@ SAMPLES: list[tuple[str, str, bool]] = [
     ("الدولة المضيفة للمعرض تبحث عن سائقين", "", False),
     ("Nous cherchons des hôtesses, pas de frais d'inscription, 0555 12 34 56", "", False),
     ("Recrute hôtesses, frais de formation pris en charge, Alger", "", False),
+    ("مطلوب منشطين لمعرض بالعاصمة، ادفع 2000 دج للتسجيل", "", False),
+    ("مطلوب منشطين لمعرض بالعاصمة، رسوم ٣٠٠٠ دج", "", False),
+    ("مطلوب منشطين لتنشيط حصص رسوم متحركة للأطفال بالعاصمة", "", False),
+    ("competences cles : a - b - c - d - e", "", True),
+    ("Agence forte de plus de 12 ans d'expérience dans l'événementiel recrute des animateurs à Alger", "", False),
 ]
 
 
