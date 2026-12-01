@@ -1214,6 +1214,25 @@
   "senior": true
  },
  {
+  "uid": "788693aa0cb2ba10aaaaaa74c52edfe71b1462a8",
+  "found_at": "2026-12-01T13:22",
+  "source": "SFN Emploi (Telegram)",
+  "platform": "telegram",
+  "score": 3,
+  "url": "https://t.me/sfnemploi/9908",
+  "phones": "",
+  "emails": "",
+  "text": "#اخبار_التوظيف 📰 حصيلة مسابقات التوظيف في الجزائر خلال نوفمبر 2026.. أكثر من 20 إعلاناً وفرصة عمل في مختلف القطاعات شهد شهر نوفمبر 2026 حركية ملحوظة في مجال التوظيف بالجزائر، من خلال نشر العديد من إعلانات ومسابقات التوظيف على مستوى الوزارات والمؤسسات والإدارات العمومية، إلى جانب عروض عمل لدى شركات ومؤسسات اقتصادية … 🔗 https://sfnemploi.com/?p=48944&utm_source=telegram&utm_medium=social&utm_campaign=social",
+  "status": "new",
+  "salary": "",
+  "whatsapp_url": "",
+  "gig_badge": "",
+  "event": false,
+  "years_required": 0,
+  "senior": false,
+  "warnings": []
+ },
+ {
   "uid": "8d9673cc70fae1b27f013abdd8f07403676819e7",
   "found_at": "2026-12-01T07:59",
   "source": "AlgerieJob",
