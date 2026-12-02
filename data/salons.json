@@ -88,30 +88,6 @@
   "hostess_score": 5
  },
  {
-  "id": "siat-2026",
-  "name": "SIAT",
-  "title": "Salon International de l'Artisanat",
-  "start": "2026-12-03",
-  "end": "2026-12-07",
-  "place": "Palais des expositions, Pins Maritimes, Mohammadia- Alger",
-  "pavilion": "Concorde (central)",
-  "hours": "10:00",
-  "organizer": "Ministère du Tourisme et de l'Artisanat",
-  "phones": [
-   "021000800",
-   "021000826"
-  ],
-  "emails": [
-   "algercam16@hotmail.com"
-  ],
-  "website": "https://www.mta.gov.dz/salon-international-de-lartisanat-traditionnel-siat/?lang=fr",
-  "register_url": "",
-  "source_url": "https://www.algeriaexhibitions.dz/manifestations/siat-2026",
-  "sectors": "Artisanat, Arts & Industries Culturelles",
-  "audience": "mixte",
-  "hostess_score": 7
- },
- {
   "id": "expofinances-2026",
   "name": "EXPOFINANCES 2026",
   "title": "Salon des Banques, Assurances et Produits Financiers",
