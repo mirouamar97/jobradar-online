@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-02T12:14",
- "offers": 106,
- "events": 13,
+ "generated_at": "2026-12-03T06:12",
+ "offers": 109,
+ "events": 15,
  "sources": [
   {
    "id": "emploitic",
@@ -12,12 +12,10 @@
    "kept": 6,
    "error": "",
    "rejected": {
-    "loin": 7,
-    "note < 3": 2,
-    "ancien (7 j)": 2,
-    "ancien (27 j)": 1,
-    "ancien (20 j)": 1,
-    "ancien (48 j)": 1
+    "loin": 9,
+    "note < 3": 3,
+    "ancien (24 j)": 1,
+    "ancien (9 j)": 1
    }
   },
   {
@@ -25,13 +23,13 @@
    "name": "AlgerieJob",
    "kind": "page",
    "ok": true,
-   "cards": 139,
-   "kept": 15,
+   "cards": 131,
+   "kept": 7,
    "error": "",
    "rejected": {
-    "annonce sans recrutement": 91,
-    "note < 3": 31,
-    "loin": 2
+    "annonce sans recrutement": 94,
+    "note < 3": 29,
+    "exclu": 1
    }
   },
   {
@@ -41,7 +39,7 @@
    "ok": false,
    "cards": 0,
    "kept": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.optioncarriere.dz', port=443): Max retries exceeded with url: /emploi?s=&l=Alger (Caused by ConnectTimeoutError(<HTTPSCo"
+   "error": "aucun element lu (site change ou requete bloquee)"
   },
   {
    "id": "sfnemploi",
@@ -49,10 +47,10 @@
    "kind": "page",
    "ok": true,
    "cards": 30,
-   "kept": 0,
+   "kept": 1,
    "error": "",
    "rejected": {
-    "note < 3": 27,
+    "note < 3": 26,
     "loin": 3
    }
   },
@@ -62,16 +60,16 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 1,
+   "kept": 2,
    "error": "",
    "rejected": {
-    "exclu": 11,
-    "ancien (16 j)": 2,
-    "ancien (24 j)": 2,
-    "ancien (45 j)": 1,
+    "exclu": 10,
+    "ancien (17 j)": 2,
+    "ancien (25 j)": 2,
     "ancien (7 j)": 1,
-    "ancien (14 j)": 1,
-    "ancien (29 j)": 1
+    "ancien (46 j)": 1,
+    "ancien (8 j)": 1,
+    "ancien (15 j)": 1
    }
   },
   {
@@ -83,22 +81,21 @@
    "kept": 1,
    "error": "",
    "rejected": {
-    "ancien (8 j)": 2,
-    "ancien (16 j)": 2,
-    "ancien (21 j)": 2,
-    "ancien (10 j)": 1,
-    "ancien (17 j)": 1,
-    "ancien (22 j)": 1,
-    "ancien (45 j)": 1,
-    "ancien (49 j)": 1,
-    "ancien (9 j)": 1,
+    "ancien (11 j)": 2,
+    "ancien (9 j)": 2,
+    "ancien (17 j)": 2,
+    "ancien (22 j)": 2,
+    "ancien (7 j)": 1,
+    "ancien (18 j)": 1,
     "ancien (23 j)": 1,
-    "ancien (57 j)": 1,
-    "ancien (59 j)": 1,
-    "ancien (30 j)": 1,
-    "ancien (37 j)": 1,
-    "ancien (43 j)": 1,
-    "ancien (28 j)": 1
+    "ancien (46 j)": 1,
+    "ancien (50 j)": 1,
+    "ancien (10 j)": 1,
+    "ancien (24 j)": 1,
+    "ancien (58 j)": 1,
+    "ancien (38 j)": 1,
+    "ancien (44 j)": 1,
+    "ancien (29 j)": 1
    }
   },
   {
@@ -110,21 +107,74 @@
    "kept": 0,
    "error": "",
    "rejected": {
-    "ancien (7 j)": 2,
-    "ancien (16 j)": 2,
-    "ancien (23 j)": 2,
+    "ancien (8 j)": 2,
+    "ancien (17 j)": 2,
     "ancien (24 j)": 2,
-    "ancien (27 j)": 2,
-    "ancien (10 j)": 1,
-    "ancien (21 j)": 1,
-    "ancien (34 j)": 1,
-    "ancien (44 j)": 1,
-    "ancien (29 j)": 1,
-    "ancien (13 j)": 1,
-    "ancien (48 j)": 1,
-    "ancien (15 j)": 1,
-    "ancien (20 j)": 1,
-    "ancien (28 j)": 1
+    "ancien (25 j)": 2,
+    "ancien (28 j)": 2,
+    "ancien (11 j)": 1,
+    "ancien (22 j)": 1,
+    "ancien (35 j)": 1,
+    "ancien (45 j)": 1,
+    "ancien (30 j)": 1,
+    "ancien (14 j)": 1,
+    "loin": 1,
+    "ancien (49 j)": 1,
+    "ancien (16 j)": 1,
+    "ancien (21 j)": 1
+   }
+  },
+  {
+   "id": "tg_jobs_dz7",
+   "name": "JOBS DZ (Telegram)",
+   "kind": "telegram",
+   "ok": true,
+   "cards": 20,
+   "kept": 0,
+   "error": "",
+   "rejected": {
+    "ancien (25 j)": 11,
+    "ancien (22 j)": 5,
+    "annonce sans recrutement": 2,
+    "ancien (14 j)": 1,
+    "exclu": 1
+   }
+  },
+  {
+   "id": "tg_annexedzjob",
+   "name": "Annexe-dz (Telegram)",
+   "kind": "telegram",
+   "ok": true,
+   "cards": 20,
+   "kept": 0,
+   "error": "",
+   "rejected": {
+    "note < 3": 11,
+    "annonce sans recrutement": 7,
+    "loin": 2
+   }
+  },
+  {
+   "id": "tg_rcrdz1",
+   "name": "Recrutement-dz (Telegram)",
+   "kind": "telegram",
+   "ok": false,
+   "cards": 0,
+   "kept": 0,
+   "error": "aucun element lu (site change ou requete bloquee)"
+  },
+  {
+   "id": "tg_sfnemploi",
+   "name": "SFN Emploi (Telegram)",
+   "kind": "telegram",
+   "ok": true,
+   "cards": 20,
+   "kept": 2,
+   "error": "",
+   "rejected": {
+    "annonce sans recrutement": 11,
+    "note < 3": 5,
+    "loin": 2
    }
   },
   {
@@ -156,59 +206,6 @@
    "kept": 0,
    "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
    "skipped": true
-  },
-  {
-   "id": "tg_jobs_dz7",
-   "name": "JOBS DZ (Telegram)",
-   "kind": "telegram",
-   "ok": true,
-   "cards": 20,
-   "kept": 0,
-   "error": "",
-   "rejected": {
-    "ancien (25 j)": 11,
-    "ancien (22 j)": 5,
-    "annonce sans recrutement": 2,
-    "ancien (14 j)": 1,
-    "exclu": 1
-   }
-  },
-  {
-   "id": "tg_annexedzjob",
-   "name": "Annexe-dz (Telegram)",
-   "kind": "telegram",
-   "ok": true,
-   "cards": 20,
-   "kept": 0,
-   "error": "",
-   "rejected": {
-    "annonce sans recrutement": 10,
-    "note < 3": 8,
-    "loin": 2
-   }
-  },
-  {
-   "id": "tg_rcrdz1",
-   "name": "Recrutement-dz (Telegram)",
-   "kind": "telegram",
-   "ok": false,
-   "cards": 0,
-   "kept": 0,
-   "error": "aucun element lu (site change ou requete bloquee)"
-  },
-  {
-   "id": "tg_sfnemploi",
-   "name": "SFN Emploi (Telegram)",
-   "kind": "telegram",
-   "ok": true,
-   "cards": 20,
-   "kept": 3,
-   "error": "",
-   "rejected": {
-    "annonce sans recrutement": 10,
-    "note < 3": 4,
-    "loin": 3
-   }
   }
  ]
 }
