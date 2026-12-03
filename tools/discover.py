@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""JobRadar Online - decouverte hebdomadaire de canaux Telegram PUBLICS (M10.4).
+"""JobRadar Online - decouverte continue de canaux Telegram PUBLICS (M10.4).
 
 Sources (aucun compte, aucune API privee, aucune connexion) :
   * les liens t.me/<nom> presents dans data/offers.json ;
   * les pages d'apercu publiques https://t.me/s/<nom> des canaux deja connus (mentions, transferts).
+  * les noms de canaux presentes dans un annuaire public quand son robots.txt autorise explicitement la recherche.
 
 Evaluation : les ~30 derniers messages de https://t.me/s/<nom>, notes par collect.score_offer (meme logique que le
 collecteur, importee et non copiee). relevance = part des messages dont la note >= rules["min_score"].
 
 Sortie : data/candidates.json (schema fixe, lu par l'appli) ; avec --update-sources, les canaux « promoted » sont
-ajoutes a la liste Telegram de tools/sources.json (le workflow en fait une PR, jamais un push direct sur main).
+ajoutes automatiquement a la liste Telegram de tools/sources.json apres evaluation de leurs publications publiques.
 
 Securite : le texte des canaux est une donnee NON FIABLE. Il n'est jamais execute ni injecte dans un shell ou du YAML ;
 seuls des noms valides ^[A-Za-z0-9_]{5,32}$ sont gardes ; seules des URL https://t.me/s/<nom valide> sont demandees,
@@ -136,6 +137,19 @@ def load_seeds(path: Path) -> list[str]:
     return out
 
 
+def load_directory_urls(path: Path) -> list[str]:
+    """Charge les annuaires publics explicitement configures (URL HTTPS et chemin approuve uniquement)."""
+    try:
+        raw = json.loads(path.read_text(encoding="utf8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    entries = raw.get("directories", []) if isinstance(raw, dict) else []
+    # Les domaines et chemins sont approuves ici afin qu'une donnee lue depuis le Web ne puisse choisir une URL.
+    approved = {"https://tgfind.io/fa/catalog/algeria"}
+    return [entry["url"] for entry in entries if isinstance(entry, dict)
+            and entry.get("enabled", True) is True and entry.get("url") in approved]
+
+
 def preview_url(name: str, before: int | None = None) -> str:
     if not valid_name(name):
         raise ValueError("nom de canal invalide")
@@ -200,6 +214,76 @@ def http_get(url: str, throttle: Throttle, session=None) -> str | None:
         r.close()
 
 
+def directory_channel_names(page: str) -> list[str]:
+    """Extract only canonical public Telegram channel fields from a directory's page data."""
+    pattern = re.compile(r'\\?"tg_link\\?"\s*:\s*\\?"https?://t\.me/([A-Za-z0-9_]+)', re.IGNORECASE)
+    found: list[str] = []
+    seen: set[str] = set()
+    for name in pattern.findall(page or ""):
+        if valid_name(name) and name.lower() not in seen:
+            seen.add(name.lower())
+            found.append(name)
+    return found
+
+
+def http_get_directory(url: str, throttle: Throttle, session=None) -> str | None:
+    """Read one approved directory page only when its current robots policy grants search access."""
+    if url != "https://tgfind.io/fa/catalog/algeria":
+        raise ValueError("annuaire non approuve")
+    import requests
+    getter = session or requests
+    robots_url = "https://tgfind.io/robots.txt"
+    try:
+        throttle.wait()
+        robots_response = getter.get(robots_url, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT,
+                                     allow_redirects=False, stream=True)
+    except requests.RequestException as e:
+        raise FetchError(f"robots.txt: {type(e).__name__}") from e
+    try:
+        if robots_response.status_code != 200:
+            raise FetchError(f"robots.txt HTTP {robots_response.status_code}")
+        robots = bytearray()
+        for chunk in robots_response.iter_content(chunk_size=8192):
+            robots += chunk
+            if len(robots) >= 65536:
+                break
+        robots_text = bytes(robots[:65536]).decode("utf-8", errors="replace")
+    finally:
+        robots_response.close()
+
+    # This directory's robots policy uses a Content-Signal. Fail closed if search is not explicitly allowed.
+    signals = re.findall(r"(?im)^\s*Content-Signal\s*:\s*([^\r\n#]+)", robots_text)
+    search_values = [v.strip().lower() for line in signals for k, v in
+                     re.findall(r"([a-z-]+)\s*=\s*([a-z-]+)", line) if k.lower() == "search"]
+    if not search_values or any(value != "yes" for value in search_values):
+        raise FetchError("robots.txt does not explicitly allow search")
+    from urllib.robotparser import RobotFileParser
+    parser = RobotFileParser(robots_url)
+    parser.parse(robots_text.splitlines())
+    if not parser.can_fetch(USER_AGENT, url):
+        raise FetchError("robots.txt disallows this directory page")
+
+    try:
+        throttle.wait()
+        response = getter.get(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "fr,ar;q=0.8,en;q=0.5"},
+                              timeout=TIMEOUT, allow_redirects=False, stream=True)
+    except requests.RequestException as e:
+        raise FetchError(f"annuaire: {type(e).__name__}") from e
+    try:
+        if response.status_code in (301, 302, 303, 307, 308, 404):
+            return None
+        if response.status_code != 200:
+            raise FetchError(f"annuaire HTTP {response.status_code}")
+        buf = bytearray()
+        for chunk in response.iter_content(chunk_size=65536):
+            buf += chunk
+            if len(buf) >= MAX_BYTES:
+                break
+        return bytes(buf[:MAX_BYTES]).decode("utf-8", errors="replace")
+    finally:
+        response.close()
+
+
 Fetcher = Callable[[str], "str | None"]
 
 # ----------------------------------------------------------------------------- evaluation
@@ -232,7 +316,7 @@ def decide_status(relevance: float, posts: int) -> str:
         return "promoted"
     if posts == 0 or posts >= PROMOTE_MIN_POSTS:
         return "rejected"        # pas d'apercu public, ou assez de messages et trop peu d'offres
-    return "candidate"           # trop peu de messages pour juger : on reessaie la semaine suivante
+    return "candidate"           # trop peu de messages pour juger : on reessaie au prochain passage
 
 
 @dataclass
@@ -383,7 +467,20 @@ def discover(now: datetime, fetch: Fetcher, rules: dict, sources: dict, offers: 
     found: list[str] = names_from_offers(offers) + [n for n in extra_seeds if valid_name(n)]
 
     seeds = known_channels(sources) + [c["name"] for c in cands.values() if c["status"] == "promoted"]
-    for name in seeds[:MAX_SEED_PAGES]:
+    seed_names: list[str] = []
+    seed_seen: set[str] = set()
+    for name in seeds:
+        if valid_name(name) and name.lower() not in seed_seen:
+            seed_seen.add(name.lower())
+            seed_names.append(name)
+    # Rotate the seed window hourly so channels added later also help discover more public channels.
+    if len(seed_names) > MAX_SEED_PAGES:
+        hour = int(now.astimezone(timezone.utc).timestamp() // 3600)
+        start = (hour * MAX_SEED_PAGES) % len(seed_names)
+        seed_batch = [seed_names[(start + i) % len(seed_names)] for i in range(MAX_SEED_PAGES)]
+    else:
+        seed_batch = seed_names
+    for name in seed_batch:
         before = None
         for _ in range(1 + SEED_EXTRA_PAGES):
             if expired():
@@ -451,25 +548,12 @@ def discover(now: datetime, fetch: Fetcher, rules: dict, sources: dict, offers: 
     return stats
 
 
-def pr_body(added: list[str], cands: dict[str, dict]) -> str:
-    lines = ["Canaux Telegram publics promus automatiquement par `tools/discover.py` "
-             f"(pertinence >= {PROMOTE_RELEVANCE}, au moins {PROMOTE_MIN_POSTS} messages lus).", "",
-             "| Canal | Pertinence | Messages |", "|---|---|---|"]
-    for name in added:
-        c = cands[candidate_id(name)]
-        lines.append(f"| [{name}](https://t.me/s/{name}) | {c['relevance']:.2f} | {c['posts']} |")
-    lines += ["", "Verifier chaque canal avant de fusionner. Pour refuser un canal : fermer la PR et passer son "
-              "statut a `rejected` dans `data/candidates.json`."]
-    return "\n".join(lines) + "\n"
-
-
 def run(argv: list[str] | None = None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--max-channels", type=int, default=MAX_CHANNELS)
     ap.add_argument("--out", default=str(DATA / "candidates.json"), help="fichier de sortie")
     ap.add_argument("--update-sources", action="store_true", help="ajoute les canaux promus a tools/sources.json")
-    ap.add_argument("--pr-body", default="", help="ecrit ici le texte de PR si des canaux sont ajoutes")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -486,8 +570,20 @@ def run(argv: list[str] | None = None) -> int:
     import requests
     session = requests.Session()
     throttle = Throttle()
+    seeds_path = HERE / "discovery_seeds.json"
+    extra_seeds = load_seeds(seeds_path)
+    for directory_url in load_directory_urls(seeds_path):
+        try:
+            directory_page = http_get_directory(directory_url, throttle, session)
+        except FetchError as e:
+            log.warning("annuaire ignore : %s", e)
+            continue
+        if directory_page:
+            directory_seeds = directory_channel_names(directory_page)
+            log.info("annuaire : %d noms de canaux publics trouves", len(directory_seeds))
+            extra_seeds.extend(directory_seeds)
     stats = discover(now, lambda url: http_get(url, throttle, session), rules, sources, offers, cands,
-                     max(0, min(a.max_channels, MAX_CHANNELS)), load_seeds(HERE / "discovery_seeds.json"),
+                     max(0, min(a.max_channels, MAX_CHANNELS)), extra_seeds,
                      expired=lambda: time.monotonic() - started > GLOBAL_DEADLINE_S)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(dump_candidates(cands, now), ensure_ascii=False, indent=1) + "\n", encoding="utf8")
@@ -499,8 +595,6 @@ def run(argv: list[str] | None = None) -> int:
         if added:
             sources_path.write_text(json.dumps(sources, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
             log.info("ajoutes a sources.json : %s", ", ".join(added))
-            if a.pr_body:
-                Path(a.pr_body).write_text(pr_body(added, cands), encoding="utf8")
     gh_out = os.environ.get("GITHUB_OUTPUT")
     if gh_out:
         with open(gh_out, "a", encoding="utf8") as f:

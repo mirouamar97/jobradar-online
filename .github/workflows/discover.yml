@@ -1,20 +1,18 @@
 name: Discover Telegram channels
 
-# M10.4 : chaque semaine, cherche de nouveaux canaux Telegram PUBLICS (liens t.me dans data/offers.json et mentions
+# M10.4 : chaque heure, cherche de nouveaux canaux Telegram PUBLICS (liens t.me dans data/offers.json et mentions
 # dans les apercus t.me/s/ des canaux connus), les note avec collect.score_offer et ecrit data/candidates.json.
-#  - data/candidates.json est publie comme les autres fichiers de donnees (commit direct, comme collect.yml) ;
-#  - les canaux « promoted » modifient tools/sources.json UNIQUEMENT via une pull request a relire (jamais de push direct).
-# Aucun secret : seul GITHUB_TOKEN est utilise. Le texte des canaux n'est jamais injecte dans ce fichier ni dans un shell :
-# le script ne renvoie qu'un nombre (added) et ecrit le texte de la PR dans un fichier.
-# Prealable pour la PR : Settings > Actions > General > « Allow GitHub Actions to create and approve pull requests ».
+#  - les canaux publics qui passent le seuil de pertinence sont ajoutes automatiquement a tools/sources.json ;
+#  - data/candidates.json et tools/sources.json sont publies ensemble, sans inclure de donnees personnelles.
+# Aucun secret : GITHUB_TOKEN suffit. Le texte des canaux est une donnee non fiable, jamais executee ;
+# l'annuaire est lu seulement si robots.txt autorise explicitement la recherche.
 on:
   schedule:
-    - cron: "41 */6 * * *"      # toutes les 6 heures
+    - cron: "41 * * * *"        # toutes les heures (UTC)
   workflow_dispatch:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: discover
@@ -40,26 +38,15 @@ jobs:
 
       - name: Discover
         id: discover
-        run: python tools/discover.py --update-sources --pr-body "$RUNNER_TEMP/discover_pr.md"
+        run: python tools/discover.py --update-sources
 
-      - name: Commit candidates (only when it changed)
+      - name: Commit candidates and auto-added sources (only when changed)
         run: |
           git config user.name "jobradar-collector"
           git config user.email "jobradar-collector@users.noreply.github.com"
-          git add data/candidates.json
+          git add data/candidates.json tools/sources.json
           if ! git diff --cached --quiet; then
-            git commit -m "data: update candidates [skip ci]"
-            git pull --rebase --autostash || true
-            git push
+            git commit -m "sources: update discovered channels [skip ci]"
+            git pull --rebase --autostash
+            git push origin main
           fi
-
-      - name: Pull request for promoted channels
-        if: steps.discover.outputs.added && steps.discover.outputs.added != '0'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: discover/promoted-channels
-          add-paths: tools/sources.json
-          commit-message: "sources: add discovered Telegram channels"
-          title: "Discovery: new Telegram channels to review"
-          body-path: ${{ runner.temp }}/discover_pr.md
-          delete-branch: true

@@ -45,6 +45,12 @@
    "url": "https://emploitic.com/offres-d-emploi/q-h%C3%B4tesse",
    "link_contains": "/offres-d-emploi/",
    "job_site": true
+  },
+  {
+   "id": "jobindz",
+   "name": "JobIndz Algerie",
+   "url": "https://jobindz.com/",
+   "job_site": true
   }
  ],
  "telegram": [

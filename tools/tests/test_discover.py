@@ -240,8 +240,6 @@ def test_promoted_channels_are_added_to_sources_once():
     assert {"id": "tg_eventjobsdz", "name": "EventJobsDz (Telegram)", "channel": "EventJobsDz",
             "discovered": True} in sources["telegram"]
     assert d.add_promoted_to_sources(sources, cands) == []
-    body = d.pr_body(added, cands)
-    assert "https://t.me/s/EventJobsDz" in body and "0.42" in body
 
 
 def test_throttle_waits_at_least_two_seconds():

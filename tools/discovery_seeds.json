@@ -1,3 +1,15 @@
 {
- "telegram": []
+ "telegram": [
+  "Emploi_Dz",
+  "EmploisAlgerieTelegram",
+  "khedmadzz",
+  "tawodifdz"
+ ],
+ "directories": [
+  {
+   "id": "tgfind-algeria",
+   "url": "https://tgfind.io/fa/catalog/algeria",
+   "enabled": true
+  }
+ ]
 }
