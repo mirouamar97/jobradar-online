@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-04T18:28",
- "offers": 110,
+ "generated_at": "2026-12-04T23:35",
+ "offers": 111,
  "events": 14,
  "sources": [
   {
@@ -14,8 +14,8 @@
    "rejected": {
     "note < 3": 7,
     "loin": 2,
-    "ancien (23 j)": 1,
     "ancien (30 j)": 1,
+    "ancien (23 j)": 1,
     "ancien (51 j)": 1,
     "ancien (58 j)": 1
    }
@@ -24,15 +24,10 @@
    "id": "algeriejob",
    "name": "AlgerieJob",
    "kind": "page",
-   "ok": true,
-   "cards": 139,
-   "kept": 16,
-   "error": "",
-   "rejected": {
-    "annonce sans recrutement": 91,
-    "note < 3": 31,
-    "loin": 1
-   }
+   "ok": false,
+   "cards": 0,
+   "kept": 0,
+   "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.algeriejob.com/recherche-jobs-algerie/"
   },
   {
    "id": "optioncarriere",
@@ -127,6 +122,59 @@
    }
   },
   {
+   "id": "tg_jobs_dz7",
+   "name": "JOBS DZ (Telegram)",
+   "kind": "telegram",
+   "ok": true,
+   "cards": 20,
+   "kept": 0,
+   "error": "",
+   "rejected": {
+    "ancien (27 j)": 11,
+    "ancien (24 j)": 5,
+    "annonce sans recrutement": 2,
+    "ancien (16 j)": 1,
+    "exclu": 1
+   }
+  },
+  {
+   "id": "tg_annexedzjob",
+   "name": "Annexe-dz (Telegram)",
+   "kind": "telegram",
+   "ok": true,
+   "cards": 20,
+   "kept": 0,
+   "error": "",
+   "rejected": {
+    "note < 3": 14,
+    "annonce sans recrutement": 3,
+    "loin": 3
+   }
+  },
+  {
+   "id": "tg_rcrdz1",
+   "name": "Recrutement-dz (Telegram)",
+   "kind": "telegram",
+   "ok": false,
+   "cards": 0,
+   "kept": 0,
+   "error": "aucun element lu (site change ou requete bloquee)"
+  },
+  {
+   "id": "tg_sfnemploi",
+   "name": "SFN Emploi (Telegram)",
+   "kind": "telegram",
+   "ok": true,
+   "cards": 20,
+   "kept": 3,
+   "error": "",
+   "rejected": {
+    "annonce sans recrutement": 9,
+    "note < 3": 6,
+    "loin": 2
+   }
+  },
+  {
    "id": "s_salons",
    "name": "Recherche - salons Alger",
    "kind": "search",
@@ -155,59 +203,6 @@
    "kept": 0,
    "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
    "skipped": true
-  },
-  {
-   "id": "tg_jobs_dz7",
-   "name": "JOBS DZ (Telegram)",
-   "kind": "telegram",
-   "ok": true,
-   "cards": 20,
-   "kept": 0,
-   "error": "",
-   "rejected": {
-    "ancien (27 j)": 11,
-    "ancien (24 j)": 5,
-    "annonce sans recrutement": 2,
-    "ancien (16 j)": 1,
-    "exclu": 1
-   }
-  },
-  {
-   "id": "tg_annexedzjob",
-   "name": "Annexe-dz (Telegram)",
-   "kind": "telegram",
-   "ok": true,
-   "cards": 20,
-   "kept": 0,
-   "error": "",
-   "rejected": {
-    "note < 3": 12,
-    "annonce sans recrutement": 4,
-    "loin": 4
-   }
-  },
-  {
-   "id": "tg_rcrdz1",
-   "name": "Recrutement-dz (Telegram)",
-   "kind": "telegram",
-   "ok": false,
-   "cards": 0,
-   "kept": 0,
-   "error": "aucun element lu (site change ou requete bloquee)"
-  },
-  {
-   "id": "tg_sfnemploi",
-   "name": "SFN Emploi (Telegram)",
-   "kind": "telegram",
-   "ok": true,
-   "cards": 20,
-   "kept": 2,
-   "error": "",
-   "rejected": {
-    "annonce sans recrutement": 11,
-    "note < 3": 6,
-    "loin": 1
-   }
   }
  ]
 }
