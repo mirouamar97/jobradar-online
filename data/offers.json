@@ -1255,6 +1255,25 @@
   "senior": true
  },
  {
+  "uid": "ac84e049947eb5185c753bfdae9b6a15f057368d",
+  "found_at": "2026-12-05T09:20",
+  "source": "SFN Emploi (Telegram)",
+  "platform": "telegram",
+  "score": 3,
+  "url": "https://t.me/sfnemploi/9954",
+  "phones": "",
+  "emails": "",
+  "text": "#الإرشاد_المهني 🧭 كيف تتم معالجة عروض العمل عبر منصة وسيط 2؟ تعرف على مراحل المطابقة والتوجيه والانتقاء والتوظيف أصبحت منصة «وسيط 2» (Wassit Online 2) التابعة للوكالة الوطنية للتشغيل ANEM إحدى الأدوات الرقمية المعتمدة لتسهيل عملية الوساطة بين طالبي العمل والمؤسسات المستخدمة في الجزائر، حيث تسمح بإيداع عروض التوظ… 🔗 https://sfnemploi.com/?p=48766&utm_source=telegram&utm_medium=social&utm_campaign=social",
+  "status": "new",
+  "salary": "",
+  "whatsapp_url": "",
+  "gig_badge": "",
+  "event": false,
+  "years_required": 0,
+  "senior": false,
+  "warnings": []
+ },
+ {
   "uid": "41282b0679cd50cfd7830cd79e403afcca6f7b84",
   "found_at": "2026-12-04T07:04",
   "source": "Emploitic",
