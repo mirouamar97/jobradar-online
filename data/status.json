@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-06T14:52",
- "offers": 111,
- "events": 14,
+ "generated_at": "2026-12-06T22:46",
+ "offers": 104,
+ "events": 13,
  "sources": [
   {
    "id": "emploitic",
@@ -179,9 +179,9 @@
    "kept": 0,
    "error": "",
    "rejected": {
-    "note < 3": 11,
-    "loin": 6,
-    "annonce sans recrutement": 3
+    "note < 3": 8,
+    "annonce sans recrutement": 7,
+    "loin": 5
    }
   },
   {
@@ -198,13 +198,13 @@
    "name": "SFN Emploi (Telegram)",
    "kind": "telegram",
    "ok": true,
-   "cards": 19,
-   "kept": 3,
+   "cards": 18,
+   "kept": 2,
    "error": "",
    "rejected": {
     "note < 3": 9,
-    "annonce sans recrutement": 4,
-    "loin": 3
+    "annonce sans recrutement": 5,
+    "loin": 2
    }
   }
  ]
