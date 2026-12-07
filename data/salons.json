@@ -1,28 +1,5 @@
 [
  {
-  "id": "clinvest-2026",
-  "name": "CLINVEST EXPO 2026",
-  "title": "CLINVEST EXPO – Salon de l’investissement et de l’entreprise en Algérie",
-  "start": "2026-12-03",
-  "end": "2026-12-05",
-  "place": "Palais des expositions, Pins Maritimes, Mohammadia- Alger",
-  "pavilion": "Ahaggar",
-  "hours": "09:00 – 17:00",
-  "organizer": "CREA",
-  "phones": [
-   "0560616740"
-  ],
-  "emails": [
-   "contact@clinvestexpo.com"
-  ],
-  "website": "https://clinvestexpo.com/",
-  "register_url": "https://clinvest.egc1988.com:9443/CLINVEST_WEB/FR/",
-  "source_url": "https://www.algeriaexhibitions.dz/manifestations/clinvest-2026",
-  "sectors": "Santé, Médical & Bien-être",
-  "audience": "professionnel",
-  "hostess_score": 5
- },
- {
   "id": "siat-2026",
   "name": "SIAT",
   "title": "Salon International de l'Artisanat",
