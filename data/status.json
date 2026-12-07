@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-07T16:40",
- "offers": 112,
+ "generated_at": "2026-12-07T18:03",
+ "offers": 115,
  "events": 12,
  "sources": [
   {
@@ -9,22 +9,28 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 8,
+   "kept": 3,
    "error": "",
    "rejected": {
-    "note < 3": 6,
-    "loin": 5,
-    "ancien (29 j)": 1
+    "note < 3": 5,
+    "ancien (13 j)": 5,
+    "ancien (8 j)": 4,
+    "ancien (55 j)": 3
    }
   },
   {
    "id": "algeriejob",
    "name": "AlgerieJob",
    "kind": "page",
-   "ok": false,
-   "cards": 0,
-   "kept": 0,
-   "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.algeriejob.com/recherche-jobs-algerie/"
+   "ok": true,
+   "cards": 138,
+   "kept": 13,
+   "error": "",
+   "rejected": {
+    "annonce sans recrutement": 89,
+    "note < 3": 35,
+    "loin": 1
+   }
   },
   {
    "id": "optioncarriere",
