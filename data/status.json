@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T14:04",
+ "generated_at": "2026-12-07T16:40",
  "offers": 112,
  "events": 12,
  "sources": [
@@ -9,30 +9,22 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 9,
+   "kept": 8,
    "error": "",
    "rejected": {
-    "loin": 4,
-    "note < 3": 3,
-    "ancien (53 j)": 1,
-    "ancien (32 j)": 1,
-    "ancien (25 j)": 1,
-    "ancien (7 j)": 1
+    "note < 3": 6,
+    "loin": 5,
+    "ancien (29 j)": 1
    }
   },
   {
    "id": "algeriejob",
    "name": "AlgerieJob",
    "kind": "page",
-   "ok": true,
-   "cards": 137,
-   "kept": 14,
-   "error": "",
-   "rejected": {
-    "annonce sans recrutement": 90,
-    "note < 3": 32,
-    "loin": 1
-   }
+   "ok": false,
+   "cards": 0,
+   "kept": 0,
+   "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.algeriejob.com/recherche-jobs-algerie/"
   },
   {
    "id": "optioncarriere",
@@ -52,8 +44,8 @@
    "kept": 3,
    "error": "",
    "rejected": {
-    "note < 3": 26,
-    "loin": 1
+    "note < 3": 25,
+    "loin": 2
    }
   },
   {
@@ -65,13 +57,12 @@
    "kept": 2,
    "error": "",
    "rejected": {
-    "exclu": 11,
-    "ancien (21 j)": 2,
-    "ancien (11 j)": 1,
-    "ancien (50 j)": 1,
+    "exclu": 12,
+    "ancien (22 j)": 2,
     "ancien (12 j)": 1,
-    "ancien (19 j)": 1,
-    "ancien (29 j)": 1
+    "ancien (51 j)": 1,
+    "ancien (13 j)": 1,
+    "ancien (20 j)": 1
    }
   },
   {
@@ -80,23 +71,22 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 1,
+   "kept": 2,
    "error": "",
    "rejected": {
-    "ancien (15 j)": 2,
-    "ancien (13 j)": 2,
-    "ancien (21 j)": 2,
-    "ancien (26 j)": 2,
-    "ancien (11 j)": 1,
-    "ancien (22 j)": 1,
-    "ancien (27 j)": 1,
-    "ancien (50 j)": 1,
-    "ancien (14 j)": 1,
+    "ancien (16 j)": 2,
+    "ancien (14 j)": 2,
+    "ancien (22 j)": 2,
+    "ancien (27 j)": 2,
+    "ancien (12 j)": 1,
+    "ancien (23 j)": 1,
     "ancien (28 j)": 1,
-    "ancien (48 j)": 1,
-    "ancien (33 j)": 1,
-    "ancien (18 j)": 1,
-    "ancien (40 j)": 1,
+    "ancien (51 j)": 1,
+    "ancien (15 j)": 1,
+    "ancien (29 j)": 1,
+    "ancien (49 j)": 1,
+    "ancien (34 j)": 1,
+    "ancien (19 j)": 1,
     "ancien (41 j)": 1
    }
   },
@@ -109,53 +99,23 @@
    "kept": 0,
    "error": "",
    "rejected": {
-    "ancien (12 j)": 2,
-    "ancien (21 j)": 2,
-    "ancien (28 j)": 2,
+    "ancien (13 j)": 2,
+    "ancien (22 j)": 2,
     "ancien (29 j)": 2,
-    "ancien (15 j)": 1,
-    "ancien (26 j)": 1,
-    "ancien (39 j)": 1,
-    "ancien (49 j)": 1,
-    "ancien (34 j)": 1,
-    "ancien (18 j)": 1,
+    "ancien (30 j)": 2,
+    "ancien (16 j)": 1,
+    "ancien (27 j)": 1,
+    "ancien (40 j)": 1,
+    "ancien (50 j)": 1,
+    "ancien (35 j)": 1,
+    "ancien (19 j)": 1,
     "loin": 1,
-    "ancien (8 j)": 1,
-    "ancien (53 j)": 1,
-    "ancien (20 j)": 1,
-    "ancien (25 j)": 1,
-    "ancien (32 j)": 1
+    "ancien (9 j)": 1,
+    "ancien (54 j)": 1,
+    "ancien (21 j)": 1,
+    "ancien (26 j)": 1,
+    "ancien (33 j)": 1
    }
-  },
-  {
-   "id": "s_salons",
-   "name": "Recherche - salons Alger",
-   "kind": "search",
-   "ok": false,
-   "cards": 0,
-   "kept": 0,
-   "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
-   "skipped": true
-  },
-  {
-   "id": "s_events",
-   "name": "Recherche - événementiel Alger",
-   "kind": "search",
-   "ok": false,
-   "cards": 0,
-   "kept": 0,
-   "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
-   "skipped": true
-  },
-  {
-   "id": "s_etudiant",
-   "name": "Recherche - emploi étudiant Alger",
-   "kind": "search",
-   "ok": false,
-   "cards": 0,
-   "kept": 0,
-   "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
-   "skipped": true
   },
   {
    "id": "tg_jobs_dz7",
@@ -202,13 +162,43 @@
    "kind": "telegram",
    "ok": true,
    "cards": 18,
-   "kept": 1,
+   "kept": 0,
    "error": "",
    "rejected": {
-    "annonce sans recrutement": 10,
-    "note < 3": 4,
-    "loin": 3
+    "annonce sans recrutement": 11,
+    "loin": 4,
+    "note < 3": 3
    }
+  },
+  {
+   "id": "s_salons",
+   "name": "Recherche - salons Alger",
+   "kind": "search",
+   "ok": false,
+   "cards": 0,
+   "kept": 0,
+   "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
+   "skipped": true
+  },
+  {
+   "id": "s_events",
+   "name": "Recherche - événementiel Alger",
+   "kind": "search",
+   "ok": false,
+   "cards": 0,
+   "kept": 0,
+   "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
+   "skipped": true
+  },
+  {
+   "id": "s_etudiant",
+   "name": "Recherche - emploi étudiant Alger",
+   "kind": "search",
+   "ok": false,
+   "cards": 0,
+   "kept": 0,
+   "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
+   "skipped": true
   }
  ]
 }
