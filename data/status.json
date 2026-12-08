@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-08T06:08",
- "offers": 113,
- "events": 12,
+ "generated_at": "2026-12-08T12:58",
+ "offers": 125,
+ "events": 13,
  "sources": [
   {
    "id": "emploitic",
@@ -9,13 +9,11 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 3,
+   "kept": 12,
    "error": "",
    "rejected": {
-    "note < 3": 5,
-    "ancien (13 j)": 5,
-    "ancien (8 j)": 4,
-    "ancien (55 j)": 3
+    "loin": 4,
+    "note < 3": 4
    }
   },
   {
@@ -24,11 +22,11 @@
    "kind": "page",
    "ok": true,
    "cards": 139,
-   "kept": 14,
+   "kept": 13,
    "error": "",
    "rejected": {
-    "annonce sans recrutement": 89,
-    "note < 3": 35,
+    "annonce sans recrutement": 88,
+    "note < 3": 37,
     "loin": 1
    }
   },
@@ -50,8 +48,8 @@
    "kept": 3,
    "error": "",
    "rejected": {
-    "note < 3": 25,
-    "loin": 2
+    "note < 3": 26,
+    "loin": 1
    }
   },
   {
@@ -60,15 +58,15 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 2,
+   "kept": 3,
    "error": "",
    "rejected": {
-    "exclu": 12,
-    "ancien (22 j)": 2,
-    "ancien (12 j)": 1,
-    "ancien (51 j)": 1,
+    "exclu": 11,
+    "ancien (23 j)": 2,
     "ancien (13 j)": 1,
-    "ancien (20 j)": 1
+    "ancien (52 j)": 1,
+    "ancien (14 j)": 1,
+    "ancien (21 j)": 1
    }
   },
   {
@@ -80,20 +78,20 @@
    "kept": 2,
    "error": "",
    "rejected": {
-    "ancien (16 j)": 2,
-    "ancien (14 j)": 2,
-    "ancien (22 j)": 2,
-    "ancien (27 j)": 2,
-    "ancien (12 j)": 1,
-    "ancien (23 j)": 1,
-    "ancien (28 j)": 1,
-    "ancien (51 j)": 1,
-    "ancien (15 j)": 1,
+    "ancien (17 j)": 2,
+    "ancien (15 j)": 2,
+    "ancien (23 j)": 2,
+    "ancien (28 j)": 2,
+    "ancien (13 j)": 1,
+    "ancien (24 j)": 1,
     "ancien (29 j)": 1,
-    "ancien (49 j)": 1,
-    "ancien (34 j)": 1,
-    "ancien (19 j)": 1,
-    "ancien (41 j)": 1
+    "ancien (52 j)": 1,
+    "ancien (16 j)": 1,
+    "ancien (30 j)": 1,
+    "ancien (50 j)": 1,
+    "ancien (35 j)": 1,
+    "ancien (20 j)": 1,
+    "ancien (42 j)": 1
    }
   },
   {
@@ -102,25 +100,24 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 0,
+   "kept": 1,
    "error": "",
    "rejected": {
-    "ancien (13 j)": 2,
-    "ancien (22 j)": 2,
-    "ancien (29 j)": 2,
+    "ancien (14 j)": 2,
+    "ancien (23 j)": 2,
     "ancien (30 j)": 2,
-    "ancien (16 j)": 1,
-    "ancien (27 j)": 1,
-    "ancien (40 j)": 1,
-    "ancien (50 j)": 1,
-    "ancien (35 j)": 1,
-    "ancien (19 j)": 1,
+    "ancien (31 j)": 2,
+    "ancien (17 j)": 1,
+    "ancien (28 j)": 1,
+    "ancien (41 j)": 1,
+    "ancien (51 j)": 1,
+    "ancien (36 j)": 1,
+    "ancien (20 j)": 1,
     "loin": 1,
-    "ancien (9 j)": 1,
-    "ancien (54 j)": 1,
-    "ancien (21 j)": 1,
-    "ancien (26 j)": 1,
-    "ancien (33 j)": 1
+    "ancien (10 j)": 1,
+    "ancien (55 j)": 1,
+    "ancien (22 j)": 1,
+    "ancien (27 j)": 1
    }
   },
   {
@@ -132,10 +129,10 @@
    "kept": 0,
    "error": "",
    "rejected": {
-    "ancien (30 j)": 11,
-    "ancien (27 j)": 5,
+    "ancien (31 j)": 11,
+    "ancien (28 j)": 5,
     "annonce sans recrutement": 2,
-    "ancien (19 j)": 1,
+    "ancien (20 j)": 1,
     "exclu": 1
    }
   },
@@ -171,9 +168,9 @@
    "kept": 0,
    "error": "",
    "rejected": {
-    "annonce sans recrutement": 10,
-    "note < 3": 4,
-    "loin": 4
+    "annonce sans recrutement": 11,
+    "loin": 4,
+    "note < 3": 3
    }
   },
   {
