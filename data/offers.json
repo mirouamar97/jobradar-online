@@ -56,6 +56,25 @@
   "warnings": []
  },
  {
+  "uid": "5f70a17d58321bfe2035c939659cd2aa97962bc7",
+  "found_at": "2026-12-10T21:20",
+  "source": "SFN Emploi (Telegram)",
+  "platform": "telegram",
+  "score": 8,
+  "url": "https://t.me/sfnemploi/10014",
+  "phones": "",
+  "emails": "",
+  "text": "#الأحداث_والمعارض 📅 معرض Emploitic Connect 2027 بالجزائر: التسجيل مجاني وإلزامي وهذه شروط المشاركة يستعد معرض Emploitic Connect 2027 لاستقبال الباحثين عن العمل والطلبة وخريجي الجامعات وأصحاب الخبرات المهنية، في موعد جديد يجمع المؤسسات الاقتصادية ومسؤولي التوظيف بالكفاءات الراغبة في اكتشاف فرص مهنية… 🔗 https://sfnemploi.com/?p=49007&utm_source=telegram&utm_medium=social&utm_campaign=social",
+  "status": "new",
+  "salary": "",
+  "whatsapp_url": "",
+  "gig_badge": "🎪 معارض وأحداث",
+  "event": true,
+  "years_required": 0,
+  "senior": false,
+  "warnings": []
+ },
+ {
   "uid": "2306d1d6ff9a97e46046b422607230d2d678fe9f",
   "found_at": "2026-12-02T05:39",
   "source": "SFN Emploi (Telegram)",
