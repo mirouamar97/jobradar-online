@@ -607,6 +607,25 @@
   "warnings": []
  },
  {
+  "uid": "8d9673cc70fae1b27f013abdd8f07403676819e7",
+  "found_at": "2026-12-01T07:59",
+  "source": "AlgerieJob",
+  "platform": "web",
+  "score": 6,
+  "url": "https://www.algeriejob.com/recherche-jobs-algerie/",
+  "phones": "",
+  "emails": "",
+  "text": "Nous recherchons des Télé-Opérateurs (rices) Phoning pour notre centre d'appels. Mission : Réception et émission d'appels. +plus",
+  "status": "new",
+  "salary": "",
+  "whatsapp_url": "",
+  "gig_badge": "",
+  "event": false,
+  "years_required": 0,
+  "senior": false,
+  "warnings": []
+ },
+ {
   "uid": "d9c1a0de2361f4af1d76f9c6fbdf1a4b496afabd",
   "found_at": "2026-11-30T16:41",
   "source": "Emploitic",
@@ -1831,25 +1850,6 @@
   "warnings": []
  },
  {
-  "uid": "8d9673cc70fae1b27f013abdd8f07403676819e7",
-  "found_at": "2026-12-01T07:59",
-  "source": "AlgerieJob",
-  "platform": "web",
-  "score": 3,
-  "url": "https://www.algeriejob.com/recherche-jobs-algerie/",
-  "phones": "",
-  "emails": "",
-  "text": "Contrat proposé : CDI, Freelance & Temps partiel",
-  "status": "new",
-  "salary": "",
-  "whatsapp_url": "",
-  "gig_badge": "",
-  "event": false,
-  "years_required": 0,
-  "senior": false,
-  "warnings": []
- },
- {
   "uid": "aacafe145d5708dcd14152eabc8b1c91d5d08eae",
   "found_at": "2026-12-01T07:59",
   "source": "AlgerieJob",
@@ -2064,6 +2064,25 @@
   "event": false,
   "years_required": 0,
   "senior": false,
+  "warnings": []
+ },
+ {
+  "uid": "1d9cfb51df37a577b4171bdc4860dc69c6f982c4",
+  "found_at": "2026-12-11T17:31",
+  "source": "Emploitic",
+  "platform": "web",
+  "score": 3,
+  "url": "https://emploitic.com/entreprises/spa-el-fath-la-direction-generale/offres-d-emploi/industries/chef-de-base-79bsr",
+  "phones": "",
+  "emails": "",
+  "text": "⚠️ experience 3 ans — Chef De Base Spa El Fath La Direction Générale Larbaa, Daïra Larbâa, Blida, Algérie Aujourd'hui Confirmé / Expérimenté (3 À 5 Ans) Fiche de poste : Chef de Base Description du poste Le Chef de Base est chargé d'assurer la gestion, l'organisation et le suivi des services liés au fonctionnement quotidien de la base de vie, notamment la restauration, l'hébergement du personnel et les moyens généraux. I",
+  "status": "new",
+  "salary": "",
+  "whatsapp_url": "",
+  "gig_badge": "",
+  "event": false,
+  "years_required": 3,
+  "senior": true,
   "warnings": []
  },
  {
