@@ -44,5 +44,28 @@
   "sectors": "Industrie, Production & Manufactures, Commerce, Distribution & Grande Consommation, Finance, Banque, Assurance & Services",
   "audience": "mixte",
   "hostess_score": 6
+ },
+ {
+  "id": "cosmetica-2027",
+  "name": "COSMETICA AFRICA 2027",
+  "title": "COSMETICA AFRICA 2027 – Salon International de la Cosmétique",
+  "start": "2027-01-13",
+  "end": "2027-01-16",
+  "place": "Palais des expositions, Pins Maritimes, Mohammadia- Alger",
+  "pavilion": "Plusieurs pavillons (2)",
+  "hours": "",
+  "organizer": "SARL LEGACY EXHIBITIONS",
+  "phones": [
+   "0561576339"
+  ],
+  "emails": [
+   "ashraf@legacyexb.com"
+  ],
+  "website": "https://cosmeticaafrica.com",
+  "register_url": "https://cosmeticaafrica.com/visit/",
+  "source_url": "https://www.algeriaexhibitions.dz/manifestations/cosmetica-2027",
+  "sectors": "Cosmétique, Parfumerie & Hygiène",
+  "audience": "large public",
+  "hostess_score": 8
  }
 ]
