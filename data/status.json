@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-16T16:17",
- "offers": 140,
- "events": 12,
+ "generated_at": "2026-12-16T22:48",
+ "offers": 146,
+ "events": 13,
  "sources": [
   {
    "id": "emploitic",
@@ -9,11 +9,13 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 7,
+   "kept": 6,
    "error": "",
    "rejected": {
-    "note < 3": 8,
-    "loin": 5
+    "note < 3": 10,
+    "loin": 2,
+    "ancien (8 j)": 1,
+    "ancien (36 j)": 1
    }
   },
   {
@@ -22,11 +24,11 @@
    "kind": "page",
    "ok": true,
    "cards": 143,
-   "kept": 14,
+   "kept": 12,
    "error": "",
    "rejected": {
     "annonce sans recrutement": 90,
-    "note < 3": 38,
+    "note < 3": 40,
     "loin": 1
    }
   },
@@ -44,12 +46,12 @@
    "name": "SFN Emploi Alger",
    "kind": "page",
    "ok": true,
-   "cards": 30,
-   "kept": 2,
+   "cards": 35,
+   "kept": 0,
    "error": "",
    "rejected": {
-    "note < 3": 26,
-    "loin": 2
+    "note < 3": 34,
+    "loin": 1
    }
   },
   {
@@ -124,36 +126,6 @@
    }
   },
   {
-   "id": "s_salons",
-   "name": "Recherche - salons Alger",
-   "kind": "search",
-   "ok": false,
-   "cards": 0,
-   "kept": 0,
-   "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
-   "skipped": true
-  },
-  {
-   "id": "s_events",
-   "name": "Recherche - événementiel Alger",
-   "kind": "search",
-   "ok": false,
-   "cards": 0,
-   "kept": 0,
-   "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
-   "skipped": true
-  },
-  {
-   "id": "s_etudiant",
-   "name": "Recherche - emploi étudiant Alger",
-   "kind": "search",
-   "ok": false,
-   "cards": 0,
-   "kept": 0,
-   "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
-   "skipped": true
-  },
-  {
    "id": "tg_jobs_dz7",
    "name": "JOBS DZ (Telegram)",
    "kind": "telegram",
@@ -198,13 +170,43 @@
    "kind": "telegram",
    "ok": true,
    "cards": 19,
-   "kept": 2,
+   "kept": 1,
    "error": "",
    "rejected": {
-    "annonce sans recrutement": 10,
+    "annonce sans recrutement": 11,
     "note < 3": 4,
     "loin": 3
    }
+  },
+  {
+   "id": "s_salons",
+   "name": "Recherche - salons Alger",
+   "kind": "search",
+   "ok": false,
+   "cards": 0,
+   "kept": 0,
+   "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
+   "skipped": true
+  },
+  {
+   "id": "s_events",
+   "name": "Recherche - événementiel Alger",
+   "kind": "search",
+   "ok": false,
+   "cards": 0,
+   "kept": 0,
+   "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
+   "skipped": true
+  },
+  {
+   "id": "s_etudiant",
+   "name": "Recherche - emploi étudiant Alger",
+   "kind": "search",
+   "ok": false,
+   "cards": 0,
+   "kept": 0,
+   "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
+   "skipped": true
   }
  ]
 }
