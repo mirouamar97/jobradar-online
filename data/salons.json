@@ -67,5 +67,28 @@
   "sectors": "Cosmétique, Parfumerie & Hygiène",
   "audience": "large public",
   "hostess_score": 8
+ },
+ {
+  "id": "salon-de-lemploi-emploitic-connect",
+  "name": "Salon de l'emploi EMPLOITIC CONNECT",
+  "title": "Emploitic Connect 2027 – Salon Emploi, Carrières & Formation",
+  "start": "2027-01-23",
+  "end": "2027-01-24",
+  "place": "Palais des Expositions des Pins Maritimes, Mohammadia, Alger, Algérie",
+  "pavilion": "Union",
+  "hours": "",
+  "organizer": "",
+  "phones": [
+   "0561991509"
+  ],
+  "emails": [
+   "imene.mouhoune@emploitic.com"
+  ],
+  "website": "https://connect.emploitic.com/",
+  "register_url": "",
+  "source_url": "https://www.algeriaexhibitions.dz/manifestations/salon-de-lemploi-emploitic-connect",
+  "sectors": "Services Professionnels & Conseil",
+  "audience": "professionnel",
+  "hostess_score": 5
  }
 ]
