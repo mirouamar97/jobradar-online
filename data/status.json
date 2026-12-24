@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-24T16:37",
- "offers": 159,
- "events": 13,
+ "generated_at": "2026-12-24T21:42",
+ "offers": 165,
+ "events": 12,
  "sources": [
   {
    "id": "emploitic",
@@ -9,13 +9,11 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 6,
+   "kept": 7,
    "error": "",
    "rejected": {
-    "loin": 8,
-    "note < 3": 4,
-    "ancien (18 j)": 1,
-    "ancien (24 j)": 1
+    "loin": 11,
+    "note < 3": 2
    }
   },
   {
@@ -103,7 +101,7 @@
    "kind": "page",
    "ok": true,
    "cards": 20,
-   "kept": 3,
+   "kept": 4,
    "error": "",
    "rejected": {
     "loin": 2,
@@ -119,8 +117,63 @@
     "ancien (10 j)": 1,
     "ancien (11 j)": 1,
     "ancien (16 j)": 1,
-    "ancien (26 j)": 1,
-    "ancien (30 j)": 1
+    "ancien (26 j)": 1
+   }
+  },
+  {
+   "id": "tg_jobs_dz7",
+   "name": "JOBS DZ (Telegram)",
+   "kind": "telegram",
+   "ok": true,
+   "cards": 20,
+   "kept": 1,
+   "error": "",
+   "rejected": {
+    "ancien (47 j)": 8,
+    "ancien (44 j)": 5,
+    "annonce sans recrutement": 2,
+    "loin": 1,
+    "note < 3": 1,
+    "ancien (36 j)": 1,
+    "exclu": 1
+   }
+  },
+  {
+   "id": "tg_annexedzjob",
+   "name": "Annexe-dz (Telegram)",
+   "kind": "telegram",
+   "ok": true,
+   "cards": 20,
+   "kept": 0,
+   "error": "",
+   "rejected": {
+    "annonce sans recrutement": 10,
+    "note < 3": 6,
+    "loin": 3,
+    "exclu": 1
+   }
+  },
+  {
+   "id": "tg_rcrdz1",
+   "name": "Recrutement-dz (Telegram)",
+   "kind": "telegram",
+   "ok": false,
+   "cards": 0,
+   "kept": 0,
+   "error": "aucun element lu (site change ou requete bloquee)"
+  },
+  {
+   "id": "tg_sfnemploi",
+   "name": "SFN Emploi (Telegram)",
+   "kind": "telegram",
+   "ok": true,
+   "cards": 19,
+   "kept": 0,
+   "error": "",
+   "rejected": {
+    "annonce sans recrutement": 12,
+    "note < 3": 4,
+    "loin": 3
    }
   },
   {
@@ -152,62 +205,6 @@
    "kept": 0,
    "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
    "skipped": true
-  },
-  {
-   "id": "tg_jobs_dz7",
-   "name": "JOBS DZ (Telegram)",
-   "kind": "telegram",
-   "ok": true,
-   "cards": 20,
-   "kept": 1,
-   "error": "",
-   "rejected": {
-    "ancien (47 j)": 8,
-    "ancien (44 j)": 5,
-    "annonce sans recrutement": 2,
-    "loin": 1,
-    "note < 3": 1,
-    "ancien (36 j)": 1,
-    "exclu": 1
-   }
-  },
-  {
-   "id": "tg_annexedzjob",
-   "name": "Annexe-dz (Telegram)",
-   "kind": "telegram",
-   "ok": true,
-   "cards": 20,
-   "kept": 0,
-   "error": "",
-   "rejected": {
-    "annonce sans recrutement": 9,
-    "note < 3": 6,
-    "loin": 4,
-    "exclu": 1
-   }
-  },
-  {
-   "id": "tg_rcrdz1",
-   "name": "Recrutement-dz (Telegram)",
-   "kind": "telegram",
-   "ok": false,
-   "cards": 0,
-   "kept": 0,
-   "error": "aucun element lu (site change ou requete bloquee)"
-  },
-  {
-   "id": "tg_sfnemploi",
-   "name": "SFN Emploi (Telegram)",
-   "kind": "telegram",
-   "ok": true,
-   "cards": 19,
-   "kept": 0,
-   "error": "",
-   "rejected": {
-    "annonce sans recrutement": 13,
-    "loin": 3,
-    "note < 3": 3
-   }
   }
  ]
 }
