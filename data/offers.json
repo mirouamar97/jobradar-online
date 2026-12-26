@@ -1980,6 +1980,25 @@
   "warnings": []
  },
  {
+  "uid": "4fd5b49af63ac4fbc907dc4add006377c895324c",
+  "found_at": "2026-12-26T08:45",
+  "source": "SFN Emploi (Telegram)",
+  "platform": "telegram",
+  "score": 3,
+  "url": "https://t.me/sfnemploi/10191",
+  "phones": "",
+  "emails": "",
+  "text": "#الإرشاد_المهني 🧭 طريقة التسجيل في مسابقة توظيف قطاع التضامن الوطني 2026 عبر منصة أطلقت وزارة التضامن الوطني والأسرة وقضايا المرأة منصة رقمية مخصصة لاستقبال تسجيلات المترشحين في مسابقة التوظيف على أساس الشهادة، وذلك في إطار رقمنة إجراءات التوظيف وتسهيل عملية إيداع ملفات الترشح إلكت… 🔗 https://sfnemploi.com/?p=49725&utm_source=telegram&utm_medium=social&utm_campaign=social",
+  "status": "new",
+  "salary": "",
+  "whatsapp_url": "",
+  "gig_badge": "",
+  "event": false,
+  "years_required": 0,
+  "senior": false,
+  "warnings": []
+ },
+ {
   "uid": "027e400b0af538a2c9628caeb58c1b53f36ae043",
   "found_at": "2026-12-24T21:42",
   "source": "Emploitic",
