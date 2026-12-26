@@ -90,5 +90,28 @@
   "sectors": "Services Professionnels & Conseil",
   "audience": "professionnel",
   "hostess_score": 5
+ },
+ {
+  "id": "bevalg-2026",
+  "name": "BEVALG®",
+  "title": "BEVALG® | Salon international des boissons et aliments liquides",
+  "start": "2027-01-25",
+  "end": "2027-01-28",
+  "place": "Palais des Expositions des Pins Maritimes, Mohammadia, Alger, Algérie",
+  "pavilion": "Casbah",
+  "hours": "",
+  "organizer": "TADAMSA EXPO",
+  "phones": [
+   "0561612023"
+  ],
+  "emails": [
+   "contact@tadamsaexpo.com"
+  ],
+  "website": "https://bevalg.com/",
+  "register_url": "https://bevalg.com/visitors/become-visitor",
+  "source_url": "https://www.algeriaexhibitions.dz/manifestations/bevalg-2026",
+  "sectors": "Agriculture, Agroalimentaire & Pêche",
+  "audience": "professionnel",
+  "hostess_score": 5
  }
 ]
