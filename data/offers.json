@@ -1769,6 +1769,25 @@
   "warnings": []
  },
  {
+  "uid": "79d987eb7a95ad0bb47f08f35de13173d0c0b3bd",
+  "found_at": "2026-12-27T08:22",
+  "source": "SFN Emploi (Telegram)",
+  "platform": "telegram",
+  "score": 3,
+  "url": "https://t.me/sfnemploi/10206",
+  "phones": "",
+  "emails": "",
+  "text": "#الإرشاد_المهني 🧭 كيف تتم معالجة عروض العمل عبر منصة وسيط 2؟ تعرف على مراحل المطابقة والتوجيه والانتقاء والتوظيف أصبحت منصة «وسيط 2» (Wassit Online 2) التابعة للوكالة الوطنية للتشغيل ANEM إحدى الأدوات الرقمية المعتمدة لتسهيل عملية الوساطة بين طالبي العمل والمؤسسات المستخدمة في الجزائر، حيث تسمح بإيداع عروض التوظ… 🔗 https://sfnemploi.com/?p=48766&utm_source=telegram&utm_medium=social&utm_campaign=social",
+  "status": "new",
+  "salary": "",
+  "whatsapp_url": "",
+  "gig_badge": "",
+  "event": false,
+  "years_required": 0,
+  "senior": false,
+  "warnings": []
+ },
+ {
   "uid": "85c319d024494f943ac9efbce985ecda59828310",
   "found_at": "2026-12-26T21:57",
   "source": "SFN Emploi (Telegram)",
@@ -2393,6 +2412,25 @@
   "event": false,
   "years_required": 0,
   "senior": false,
+  "warnings": []
+ },
+ {
+  "uid": "4f2333d2189e2425709c24089fa00d306fd4007b",
+  "found_at": "2026-12-27T08:22",
+  "source": "Emploitic",
+  "platform": "web",
+  "score": 3,
+  "url": "https://emploitic.com/entreprises/sarl-afro-tp/offres-d-emploi/btp-construction-immobilier/gestionnaire-de-stocks-gds-n747x",
+  "phones": "",
+  "emails": "",
+  "text": "⚠️ experience 4 ans — Gestionnaire De Stocks (GDS) SARL Afro TP Rouiba, Daïra Rouiba, Alger, Algérie Aujourd'hui Confirmé / Expérimenté (3 À 5 Ans) Description: Nous recherchons un Gestionnaire De Stocks (GDS) confirmé pour rejoindre notre équipe à Rouiba - Alger. Le candidat idéal possède (+) 4 ans d'expérience dans le domaine de l'administration et des moyens généraux, avec un niveau d'études allant de Bac +2 à Bac +4. Ce poste en",
+  "status": "new",
+  "salary": "",
+  "whatsapp_url": "",
+  "gig_badge": "",
+  "event": false,
+  "years_required": 4,
+  "senior": true,
   "warnings": []
  },
  {
