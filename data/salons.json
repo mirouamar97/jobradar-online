@@ -67,5 +67,51 @@
   "sectors": "Agriculture, Agroalimentaire & Pêche",
   "audience": "professionnel",
   "hostess_score": 5
+ },
+ {
+  "id": "algeria-mobil-summit-2027",
+  "name": "ALGERIA MOBILE SUMMIT 2027",
+  "title": "Algeria Mobile Summit 2027 | Salon du mobile et du smartphone en Algérie",
+  "start": "2027-01-27",
+  "end": "2027-01-30",
+  "place": "Palais des expositions, Pins Maritimes, Mohammadia- Alger",
+  "pavilion": "Ahaggar",
+  "hours": "",
+  "organizer": "",
+  "phones": [
+   "0770763515"
+  ],
+  "emails": [
+   "contact@algeriamobilesummit.com"
+  ],
+  "website": "https://www.algeriamobilesummit.com/#",
+  "register_url": "",
+  "source_url": "https://www.algeriaexhibitions.dz/manifestations/algeria-mobil-summit-2027",
+  "sectors": "Technologies, Numérique & Télécommunications",
+  "audience": "professionnel",
+  "hostess_score": 5
+ },
+ {
+  "id": "siphal-2027",
+  "name": "SIPHAL 2027",
+  "title": "SIPHAL 2027 | Salon International de la Pharmacie en Algérie",
+  "start": "2027-01-27",
+  "end": "2027-01-30",
+  "place": "Palais des expositions, Pins Maritimes, Mohammadia- Alger",
+  "pavilion": "Palestine",
+  "hours": "10:00-18:00",
+  "organizer": "ESPRIT OUVERT",
+  "phones": [
+   "0020396223"
+  ],
+  "emails": [
+   "meriem.iftini@siphaldz.com"
+  ],
+  "website": "https://siphaldz.com/",
+  "register_url": "https://siphaldz.com/inscription-visiteur/",
+  "source_url": "https://www.algeriaexhibitions.dz/manifestations/siphal-2027",
+  "sectors": "Chimie, Pétrochimie & Pharmacie",
+  "audience": "professionnel",
+  "hostess_score": 5
  }
 ]
