@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T21:50",
+ "generated_at": "2026-12-30T00:53",
  "offers": 166,
  "events": 11,
  "sources": [
@@ -131,63 +131,6 @@
    }
   },
   {
-   "id": "tg_jobs_dz7",
-   "name": "JOBS DZ (Telegram)",
-   "kind": "telegram",
-   "ok": true,
-   "cards": 20,
-   "kept": 3,
-   "error": "",
-   "rejected": {
-    "loin": 4,
-    "exclu": 4,
-    "annonce sans recrutement": 2,
-    "texte trop court": 2,
-    "ancien (9 j)": 1,
-    "ancien (10 j)": 1,
-    "ancien (11 j)": 1,
-    "ancien (41 j)": 1,
-    "ancien (49 j)": 1
-   }
-  },
-  {
-   "id": "tg_annexedzjob",
-   "name": "Annexe-dz (Telegram)",
-   "kind": "telegram",
-   "ok": true,
-   "cards": 20,
-   "kept": 0,
-   "error": "",
-   "rejected": {
-    "annonce sans recrutement": 13,
-    "loin": 6,
-    "note < 3": 1
-   }
-  },
-  {
-   "id": "tg_rcrdz1",
-   "name": "Recrutement-dz (Telegram)",
-   "kind": "telegram",
-   "ok": false,
-   "cards": 0,
-   "kept": 0,
-   "error": "aucun element lu (site change ou requete bloquee)"
-  },
-  {
-   "id": "tg_sfnemploi",
-   "name": "SFN Emploi (Telegram)",
-   "kind": "telegram",
-   "ok": true,
-   "cards": 20,
-   "kept": 0,
-   "error": "",
-   "rejected": {
-    "annonce sans recrutement": 11,
-    "note < 3": 7,
-    "loin": 2
-   }
-  },
-  {
    "id": "s_salons",
    "name": "Recherche - salons Alger",
    "kind": "search",
@@ -216,6 +159,63 @@
    "kept": 0,
    "error": "desactivee: les moteurs de recherche bloquent les serveurs GitHub Actions (0 resultat a chaque passage) ; la recherche web reste dans l'application (reseau du telephone)",
    "skipped": true
+  },
+  {
+   "id": "tg_jobs_dz7",
+   "name": "JOBS DZ (Telegram)",
+   "kind": "telegram",
+   "ok": true,
+   "cards": 20,
+   "kept": 3,
+   "error": "",
+   "rejected": {
+    "loin": 4,
+    "exclu": 4,
+    "annonce sans recrutement": 2,
+    "texte trop court": 2,
+    "ancien (9 j)": 1,
+    "ancien (10 j)": 1,
+    "ancien (11 j)": 1,
+    "ancien (41 j)": 1,
+    "ancien (49 j)": 1
+   }
+  },
+  {
+   "id": "tg_annexedzjob",
+   "name": "Annexe-dz (Telegram)",
+   "kind": "telegram",
+   "ok": true,
+   "cards": 20,
+   "kept": 0,
+   "error": "",
+   "rejected": {
+    "annonce sans recrutement": 14,
+    "loin": 5,
+    "note < 3": 1
+   }
+  },
+  {
+   "id": "tg_rcrdz1",
+   "name": "Recrutement-dz (Telegram)",
+   "kind": "telegram",
+   "ok": false,
+   "cards": 0,
+   "kept": 0,
+   "error": "aucun element lu (site change ou requete bloquee)"
+  },
+  {
+   "id": "tg_sfnemploi",
+   "name": "SFN Emploi (Telegram)",
+   "kind": "telegram",
+   "ok": true,
+   "cards": 20,
+   "kept": 0,
+   "error": "",
+   "rejected": {
+    "annonce sans recrutement": 11,
+    "note < 3": 7,
+    "loin": 2
+   }
   }
  ]
 }
