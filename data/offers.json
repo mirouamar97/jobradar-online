@@ -1465,6 +1465,25 @@
   "warnings": []
  },
  {
+  "uid": "456d0d9f2897c158299770687fe24a39bd6bf534",
+  "found_at": "2026-12-30T10:30",
+  "source": "Emploitic",
+  "platform": "web",
+  "score": 4,
+  "url": "https://emploitic.com/entreprises/natixis-algerie/offres-d-emploi/banque-assurance-finance/charge-de-clientele-corporate-grandes-entreprises-hf-zxxqb",
+  "phones": "",
+  "emails": "",
+  "text": "⚠️ experience 3 ans — Chargé de Clientéle Corporate Grandes Entreprises (H/F) Natixis Algérie Bab Ezzouar, Daïra Dar El Beïda, Alger, Algérie Aujourd'hui Confirmé / Expérimenté (3 À 5 Ans) Présentation de la banque : 1ère banque française implantée en Algérie, Natixis Algérie est la filiale du Groupe BPCE Banque universelle, Natixis Algérie offre une gamme étendue de produits et services financiers aux grandes entreprises, PME-PMI, profes",
+  "status": "new",
+  "salary": "",
+  "whatsapp_url": "",
+  "gig_badge": "",
+  "event": false,
+  "years_required": 3,
+  "senior": true,
+  "warnings": []
+ },
+ {
   "uid": "0691a67662389a48c637512984661f595fa9507e",
   "found_at": "2026-12-29T21:50",
   "source": "Emploitic",
@@ -1842,6 +1861,25 @@
   "event": false,
   "years_required": 3,
   "senior": true,
+  "warnings": []
+ },
+ {
+  "uid": "8d9673cc70fae1b27f013abdd8f07403676819e7",
+  "found_at": "2026-12-30T10:30",
+  "source": "AlgerieJob",
+  "platform": "web",
+  "score": 3,
+  "url": "https://www.algeriejob.com/recherche-jobs-algerie/",
+  "phones": "",
+  "emails": "",
+  "text": "Nous recherchons un Stagiaire IT Project Manager pour rejoindre notre association de technologie solidaire. Vous contribuerez à la coordination de projets numériques et au développement de solutions technologiques au service de l’impact social. Missions : Recueillir et analyser les besoins des parties prenantes afin de définir les objectifs des projets informatiques. Planifier les étapes des projets, coordonner les ressources et suivre les échéances. Faciliter la communication entre les équipes techniques et les autres interlocuteurs. Suivre l’avancement des projets, identifier les risques et proposer des actions correctives. Participer à la documentation des projets et à l’amélioration continue des... +plus",
+  "status": "new",
+  "salary": "",
+  "whatsapp_url": "",
+  "gig_badge": "",
+  "event": false,
+  "years_required": 0,
+  "senior": false,
   "warnings": []
  },
  {
